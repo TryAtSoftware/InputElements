@@ -39,7 +39,7 @@ export class NumberInput extends React.Component<
                         autoFocus={!!operativeProps.autoFocus}
                         placeholder={operativeProps.placeholder}
                         disabled={!!dynamicProps.isDisabled}
-                        root={{ onInputCapture: this.handleInput }}
+                        root={{ onInputCapture: this.handleInput, onChangeCapture: this.handleInput }}
                         value={intermediateValue ? NumberInput.getNumericValue(intermediateValue) : null}
                         displayValue={intermediateValue ?? ''}
                         step={operativeProps.step ?? 1}
