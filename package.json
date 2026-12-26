@@ -3,7 +3,11 @@
     "version": "2.0.0",
     "description": "A package providing different input elements that are extensible and easily configurable for your custom needs.",
     "main": "lib/index.js",
+    "module": "lib/esm/index.js",
     "types": "lib/index.d.ts",
+    "sideEffects": [
+        "**/*.less"
+    ],
     "scripts": {
         "start-dev": "npm run lint && webpack serve --mode development --open",
         "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\" && prettier --check \"src/**/*.{ts,tsx,js,jsx,css,less,json}\"",
@@ -11,8 +15,8 @@
         "test": "jest",
         "build": "npm run clean && npm run compile && npm run copy-styles",
         "clean": "rimraf lib",
-        "compile": "tsc",
-        "copy-styles": "copyfiles --up 1 src/**/*.less -e **/__samples__/** lib",
+        "compile": "tsc && tsc --module es2015 --moduleResolution node10 --declaration false --outDir lib/esm",
+        "copy-styles": "copyfiles --up 1 src/**/*.less -e **/__samples__/** lib && copyfiles --up 1 src/**/*.less -e **/__samples__/** lib/esm",
         "preversion": "npm run lint",
         "postversion": "git push --tags",
         "refresh": "npm run unlink-dev-package && npm run link-dev-package",
