@@ -7,7 +7,7 @@ import {
     SingleValueInputElement,
     UpdateCallback
 } from '@try-at-software/input-elements';
-import { Checkbox, PrimaryButton } from '@fluentui/react';
+import { Button, Checkbox } from '@fluentui/react-components';
 import * as React from 'react';
 
 interface IDropdownInputWithInvalidOptionSampleState {
@@ -25,14 +25,9 @@ export default class DropdownInputWithInvalidOptionSample extends React.Componen
         for (let i = 0; i < 10; i++) options.push(i.toString());
 
         this._dropdownInput = new SingleValueInputElement<string, IBaseInputElementProps, IDropdownInputProps>(
-            {
-                isRequired: true,
-                renderRequiredIndicator: true,
-                label: 'Dropdown input with invalid initial value (required, with error handling)',
-                renderErrors: true
-            },
+            { isRequired: true, renderRequiredIndicator: true, renderErrors: true },
             DropdownInput,
-            { placeholder: 'Choose any value' },
+            { label: 'Dropdown input with invalid initial value (required, with error handling)', placeholder: 'Choose any value' },
             this.updateForm
         );
 
@@ -66,11 +61,13 @@ export default class DropdownInputWithInvalidOptionSample extends React.Componen
         return (
             <div className="sample-group basic-dropdown-input">
                 {this._dropdownInput.render()}
-                <PrimaryButton
-                    text="Submit"
+                <Button
+                    appearance="primary"
                     disabled={!this.state.isValid || !this.state.hasChanges}
                     onClick={(): void => console.log(this._dropdownInput.value)}
-                />
+                >
+                    Submit
+                </Button>
                 <Checkbox label="Is valid" checked={this.state.isValid} disabled={true} />
                 <Checkbox label="Has changes" checked={this.state.hasChanges} disabled={true} />
             </div>

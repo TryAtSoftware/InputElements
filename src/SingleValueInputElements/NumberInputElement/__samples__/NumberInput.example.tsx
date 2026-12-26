@@ -8,7 +8,7 @@ import {
     UpdateCallback,
     ZeroIsValidComparator
 } from '@try-at-software/input-elements';
-import { PrimaryButton } from '@fluentui/react';
+import { Button } from '@fluentui/react-components';
 
 interface INumberInputSampleState {
     isValid: boolean;
@@ -22,15 +22,10 @@ export default class NumberInputSample extends React.Component<unknown, INumberI
         super(props);
 
         this._numberInput = new SingleValueInputElement<number, INumberInputProps>(
-            {
-                isRequired: true,
-                renderRequiredIndicator: true,
-                label: 'Basic numeric input (required, with error handling)',
-                renderErrors: true,
-                comparator: new ZeroIsValidComparator()
-            },
+            { isRequired: true, renderRequiredIndicator: true, renderErrors: true, comparator: new ZeroIsValidComparator() },
             NumberInput,
             {
+                label: 'Basic numeric input (required, with error handling)',
                 placeholder: 'When you enter some number, the button will become enabled.',
                 min: 0,
                 max: 100,
@@ -59,11 +54,13 @@ export default class NumberInputSample extends React.Component<unknown, INumberI
         return (
             <div className="sample-group basic-numeric-input">
                 {this._numberInput.render()}
-                <PrimaryButton
-                    text="Submit"
+                <Button
+                    appearance="primary"
                     disabled={!this.state.isValid || !this.state.hasChanges}
                     onClick={(): void => console.log(this._numberInput.value)}
-                />
+                >
+                    Submit
+                </Button>
             </div>
         );
     }

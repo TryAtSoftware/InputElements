@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { ITimePickerProps, IValueInputElement, SingleValueInputElement, TimePicker, UpdateCallback } from '@try-at-software/input-elements';
-import { PrimaryButton } from '@fluentui/react';
+import { Button } from '@fluentui/react-components';
 
 interface ITimePickerWithMonthsSampleState {
     isValid: boolean;
@@ -14,13 +14,10 @@ export default class TimePickerWithMonthsSample extends React.Component<unknown,
         super(props);
 
         this._timePicker = new SingleValueInputElement<Date, ITimePickerProps>(
-            {
-                isRequired: true,
-                renderRequiredIndicator: true,
-                label: 'Time picker input without validation that allows you more easily to select a month (required, without error handling)'
-            },
+            { isRequired: true, renderRequiredIndicator: true },
             TimePicker,
             {
+                label: 'Time picker input without validation that allows you more easily to select a month (required, without error handling)',
                 placeholder: 'When you select a date, the button will become enabled.',
                 showMonthPicker: true,
                 showGoToToday: true
@@ -47,11 +44,13 @@ export default class TimePickerWithMonthsSample extends React.Component<unknown,
         return (
             <div className="sample-group time-picker-with-months-input">
                 {this._timePicker.render()}
-                <PrimaryButton
-                    text="Submit"
+                <Button
+                    appearance="primary"
                     disabled={!this.state.isValid || !this.state.hasChanges}
                     onClick={(): void => console.log(this._timePicker.value)}
-                />
+                >
+                    Submit
+                </Button>
             </div>
         );
     }

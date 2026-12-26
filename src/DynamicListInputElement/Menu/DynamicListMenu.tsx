@@ -1,6 +1,9 @@
 import * as React from 'react';
-import { CommandButton, IContextualMenuItem, IContextualMenuProps, PrimaryButton } from '@fluentui/react';
+import { Button, Menu, MenuButton, MenuItem, MenuList, MenuPopover, MenuTrigger } from '@fluentui/react-components';
+import { AddRegular } from '@fluentui/react-icons/lib/atoms/svg/add';
+import { SubtractRegular } from '@fluentui/react-icons/lib/atoms/svg/subtract';
 import { FormTextRenderer } from '../../Components';
+import { IDynamicListMenuOption } from './IDynamicListMenuOption';
 import { IDynamicListMenuProps } from './IDynamicListMenuProps';
 
 export class DynamicListMenu<TValue> extends React.Component<IDynamicListMenuProps<TValue>> {
@@ -16,50 +19,63 @@ export class DynamicListMenu<TValue> extends React.Component<IDynamicListMenuPro
     }
 
     private renderInsertButton(): JSX.Element {
-        const addOptions = this.getItems();
-        const buttonText = this.props.insertButtonConfig?.label || 'Insert';
-        const commonProps = {
-            iconProps: { iconName: this.props.insertButtonConfig?.iconName || 'Add' },
-            children: <FormTextRenderer text={buttonText} />
-        };
+        const { insertButtonConfig, options } = this.props;
+        const icon = insertButtonConfig?.icon ?? <AddRegular />;
+        const content = <FormTextRenderer text={insertButtonConfig?.label || 'Insert'} />;
 
-        if (!addOptions?.items || addOptions.items.length <= 0) return <PrimaryButton {...commonProps} disabled />;
-        else if (addOptions.items.length === 1) {
+        if (!options || options.length <= 0) {
             return (
-                <CommandButton
-                    {...commonProps}
-                    disabled={false}
-                    onClick={(): void => {
-                        addOptions.items[0].onClick();
-                    }}
-                />
+                <Button appearance="primary" icon={icon} disabled>
+                    {content}
+                </Button>
             );
-        } else return <CommandButton {...commonProps} menuProps={addOptions} disabled={false} />;
-    }
+        }
 
-    private renderRemoveButton(): JSX.Element {
-        const buttonText = this.props.removeButtonConfig?.label || 'Remove';
+        if (options.length === 1) {
+            return (
+                <Button appearance="subtle" icon={icon} onClick={(): void => this.handleAdd(options[0])}>
+                    {content}
+                </Button>
+            );
+        }
+
         return (
-            <CommandButton
-                iconProps={{ iconName: this.props.removeButtonConfig?.iconName || 'Remove' }}
-                disabled={!this.props.removeButtonConfig?.isEnabled}
-                onClick={(): void => !!this.props.onRemoveClicked && this.props.onRemoveClicked()}
-            >
-                <FormTextRenderer text={buttonText} />
-            </CommandButton>
+            <Menu>
+                <MenuTrigger disableButtonEnhancement>
+                    <MenuButton appearance="subtle" icon={icon}>
+                        {content}
+                    </MenuButton>
+                </MenuTrigger>
+                <MenuPopover>
+                    <MenuList>
+                        {options.map((option, index): JSX.Element => {
+                            return (
+                                <MenuItem key={index} icon={option.icon} onClick={(): void => this.handleAdd(option)}>
+                                    {option.name}
+                                </MenuItem>
+                            );
+                        })}
+                    </MenuList>
+                </MenuPopover>
+            </Menu>
         );
     }
 
-    private getItems(): IContextualMenuProps {
-        return {
-            items: this.props.options.map((option, index): IContextualMenuItem => {
-                return {
-                    key: index.toString(),
-                    iconProps: { iconName: option.icon },
-                    name: option.name,
-                    onClick: (): void => !!this.props.onAddClicked && this.props.onAddClicked(option.createInput())
-                };
-            })
-        };
+    private renderRemoveButton(): JSX.Element {
+        const { removeButtonConfig } = this.props;
+        return (
+            <Button
+                appearance="subtle"
+                icon={removeButtonConfig?.icon ?? <SubtractRegular />}
+                disabled={!removeButtonConfig?.isEnabled}
+                onClick={(): void => this.props.onRemoveClicked?.()}
+            >
+                <FormTextRenderer text={removeButtonConfig?.label || 'Remove'} />
+            </Button>
+        );
+    }
+
+    private handleAdd(option: IDynamicListMenuOption<TValue>): void {
+        this.props.onAddClicked?.(option.createInput());
     }
 }

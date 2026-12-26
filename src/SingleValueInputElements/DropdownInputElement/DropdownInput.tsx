@@ -1,12 +1,12 @@
-import { Dropdown, IDropdownOption, MessageBarType } from '@fluentui/react';
 import * as React from 'react';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { ErrorRenderer, LabelRenderer } from '../../Components';
 import { DropdownHelper } from '../../Utilities';
 import { IBaseInputElementProps } from '../IBaseInputElementProps';
 import { IDynamicProps } from '../IDynamicProps';
 import { IOperativeProps } from '../IOperativeProps';
 import { IInvalidationOptions, ISingleValueInputElementProps } from '../ISingleValueInputElementProps';
+import { FluentUiDropdown } from './FluentUiDropdown';
 import { IDropdownInputConfiguration } from './IDropdownInputConfiguration';
 import { IDropdownInputProps } from './IDropdownInputProps';
 import { IFluentUiDropdownInputProps } from './IFluentUiDropdownInputProps';
@@ -20,16 +20,11 @@ interface ISingleValueDropdownInputProps
 const ConsistencyErrorMessage = 'The value is not present within the specified options.';
 
 const DropdownInputComponent = (props: ISingleValueDropdownInputProps): JSX.Element => {
-    const { dynamicProps, operativeProps, styles: stylePreferences } = props;
+    const { dynamicProps, operativeProps } = props;
     const normalizedOptions = useMemo(
         () => DropdownHelper.getNormalizedOptions(dynamicProps.defaultOption, dynamicProps.options),
         [dynamicProps.defaultOption, dynamicProps.options]
     );
-
-    const styles = useMemo(() => {
-        if (!stylePreferences?.automaticHeight) return undefined;
-        return { dropdownItem: { height: 'auto' } };
-    }, [stylePreferences]);
 
     useEffect(() => {
         if (!props.value || normalizedOptions.some((o) => o.key === props.value)) return;
@@ -37,16 +32,9 @@ const DropdownInputComponent = (props: ISingleValueDropdownInputProps): JSX.Elem
         const invalidationOptions: IInvalidationOptions = { errorMessage: props.consistencyErrorMessage || ConsistencyErrorMessage };
         props.invalidateInput(invalidationOptions);
     }, [props.value, normalizedOptions, props.consistencyErrorMessage, props.invalidateInput]);
-    const DropdownComponent = useMemo(() => dynamicProps.dropdownComponent ?? Dropdown, [dynamicProps.dropdownComponent]);
 
-    const onChange = useCallback(
-        (_event: React.FormEvent<HTMLDivElement>, option: IDropdownOption): void => !!props.onChange && props.onChange(option.id),
-        [props.onChange]
-    );
-    const onRenderOption = useCallback((option: IDropdownOption, defaultRender: (option: IDropdownOption) => JSX.Element) => {
-        if (!dynamicProps.renderOption) return defaultRender(option);
-        return dynamicProps.renderOption(option.id);
-    }, []);
+    const DropdownComponent = dynamicProps.dropdownComponent ?? FluentUiDropdown;
+    const selectedKey = props.value || dynamicProps.defaultOption?.key;
 
     return (
         <>
@@ -54,15 +42,13 @@ const DropdownInputComponent = (props: ISingleValueDropdownInputProps): JSX.Elem
             <DropdownComponent
                 data-automationid="dropdown-input"
                 options={normalizedOptions}
-                onChange={onChange}
-                onRenderOption={onRenderOption}
+                selectedKeys={selectedKey ? [selectedKey] : []}
+                onChange={([newValue]): void => props.onChange?.(newValue)}
+                renderOption={dynamicProps.renderOption}
                 placeholder={operativeProps.placeholder}
-                // This value should never be `undefined`.
-                selectedKey={props.value || dynamicProps.defaultOption?.key || null}
                 disabled={dynamicProps.isDisabled}
-                styles={styles}
             />
-            <ErrorRenderer error={props.errorMessage} messageBarType={MessageBarType.error} />
+            <ErrorRenderer error={props.errorMessage} messageBarType="error" />
         </>
     );
 };

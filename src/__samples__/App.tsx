@@ -1,4 +1,4 @@
-import { Link } from '@fluentui/react';
+import { Link } from '@fluentui/react-components';
 import * as React from 'react';
 import ListInputElementSample from '../DynamicListInputElement/__samples__/ListInputElement.example';
 import ListInputElementWithInitialDataSample from '../DynamicListInputElement/__samples__/ListInputElementWithInitialData.example';
@@ -18,12 +18,14 @@ import SequentialDependenciesSample from '../SingleValueInputElements/DependentI
 import DropdownInputSample from '../SingleValueInputElements/DropdownInputElement/__samples__/DropdownInput.example';
 import DropdownInputWithDefaultValueSample from '../SingleValueInputElements/DropdownInputElement/__samples__/DropdownInputWithDefaultValue.example';
 import DropdownInputWithInvalidOptionSample from '../SingleValueInputElements/DropdownInputElement/__samples__/DropdownInputWithInvalidOption.example';
+import MultiValueDropdownInputSample from '../SingleValueInputElements/DropdownInputElement/__samples__/MultiValueDropdownInput.example';
 import IdentityPickerSample from '../SingleValueInputElements/IdentityPickerInputElement/__samples__/IdentityPicker.example';
 import IdentityPickerWithInitialValueSample from '../SingleValueInputElements/IdentityPickerInputElement/__samples__/IdentityPickerWithInitialValue.example';
 import CustomStepNumberInputSample from '../SingleValueInputElements/NumberInputElement/__samples__/CustomStepNumberInput.example';
 import DecimalNumberInputSample from '../SingleValueInputElements/NumberInputElement/__samples__/DecimalNumberInput.example';
 import NumberInputSample from '../SingleValueInputElements/NumberInputElement/__samples__/NumberInput.example';
 import NonRequiredNumberInputSample from '../SingleValueInputElements/NumberInputElement/__samples__/NonRequiredNumberInput.example';
+import LongTextInputSample from '../SingleValueInputElements/TextInputElement/__samples__/LongTextInput.example';
 import TextInputSample from '../SingleValueInputElements/TextInputElement/__samples__/TextInput.example';
 import TextInputWithValidationRulesSample from '../SingleValueInputElements/TextInputElement/__samples__/TextInputWithValidationRules.example';
 import TimePickerSample from '../SingleValueInputElements/TimePickerInputElement/__samples__/TimePicker.example';
@@ -52,6 +54,7 @@ export default class App extends React.Component {
                 </h2>
                 <TextInputSample />
                 <TextInputWithValidationRulesSample />
+                <LongTextInputSample />
 
                 <h2 id="dropdown-input">
                     <Link href="#dropdown-input">Dropdown input</Link>
@@ -59,6 +62,7 @@ export default class App extends React.Component {
                 <DropdownInputSample />
                 <DropdownInputWithDefaultValueSample />
                 <DropdownInputWithInvalidOptionSample />
+                <MultiValueDropdownInputSample />
 
                 <h2 id="number-input">
                     <Link href="#number-input">Number input</Link>

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Label } from '@fluentui/react';
+import { Label } from '@fluentui/react-components';
 import { FormTextRenderer } from './FormTextRenderer';
 import { FormText } from './Types';
 

@@ -1,13 +1,30 @@
-import { IBasePickerSuggestionsProps, IPersonaProps, ISuggestionItemProps } from '@fluentui/react';
 import { IBaseInputElementProps } from '../IBaseInputElementProps';
 
-export interface IIdentityPickerProps<TIdentity extends IPersonaProps = IPersonaProps> extends IBaseInputElementProps {
+export interface IIdentity {
+    /**
+     * A value that uniquely identifies the identity.
+     */
+    key: string;
+    text?: string;
+    secondaryText?: string;
+    imageUrl?: string;
+    presence?: 'available' | 'away' | 'blocked' | 'busy' | 'do-not-disturb' | 'offline' | 'out-of-office' | 'unknown';
+}
+
+export interface IIdentitySuggestionProps {
+    suggestionsHeaderText?: string;
+    suggestionsItemClassName?: string;
+    suggestionsContainerAriaLabel?: string;
+    noResultsFoundText?: string;
+    loadingText?: string;
+}
+
+export interface IIdentityPickerProps<TIdentity extends IIdentity = IIdentity> extends IBaseInputElementProps {
     onResolveSuggestions: (query: string, selectedItems?: TIdentity[]) => Promise<TIdentity[]>;
     getTextFromItem?: (item: TIdentity, currentValue?: string) => string;
-    onEmptyResolveSuggestions?: (currentPersonas?: TIdentity[]) => Promise<TIdentity[]>;
-    onRenderSuggestionItems?: (item: TIdentity, props: ISuggestionItemProps<TIdentity>) => JSX.Element;
-    suggestionProps?: IBasePickerSuggestionsProps;
-    onRemoveSuggestion?: (item: TIdentity) => void;
+    onEmptyResolveSuggestions?: (currentIdentities?: TIdentity[]) => Promise<TIdentity[]>;
+    onRenderSuggestionItems?: (item: TIdentity) => JSX.Element;
+    suggestionProps?: IIdentitySuggestionProps;
     onInputChange?: (input: string) => string;
     resolveDelay?: number;
     itemLimit?: number;

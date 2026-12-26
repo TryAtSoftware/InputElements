@@ -5,6 +5,7 @@ import { UpdateCallback } from '../IInputElement';
 import { ValidationRule } from '../IValueInputElement';
 import { InvalidValueChangeSubscription, ValueChangeSubscription } from '../Subscriptions';
 import { combineClasses } from '../Utilities';
+import { ICommonInputElementProps } from './IBaseInputElementProps';
 import { IDynamicProps } from './IDynamicProps';
 import { SingleValueInputElementWrapper } from './InternalPresentationComponents/SingleValueInputElementWrapper';
 import { IOperativeProps } from './IOperativeProps';
@@ -28,7 +29,7 @@ export class SingleValueInputElement<TValue, TOperativeProps, TDynamicProps = un
         component: React.ComponentType<
             ISingleValueInputElementProps<TValue> & IOperativeProps<TOperativeProps> & IDynamicProps<TDynamicProps>
         >,
-        props: TOperativeProps,
+        props: TOperativeProps & ICommonInputElementProps,
         update: UpdateCallback,
         ...validationRules: ValidationRule<TValue>[]
     ) {
@@ -118,7 +119,7 @@ export class SingleValueInputElement<TValue, TOperativeProps, TDynamicProps = un
     >;
 
     /** @inheritdoc */
-    public componentProps: TOperativeProps;
+    public componentProps: TOperativeProps & ICommonInputElementProps;
 
     /** @inheritdoc */
     public getDynamicProps(): TDynamicProps {
@@ -126,16 +127,23 @@ export class SingleValueInputElement<TValue, TOperativeProps, TDynamicProps = un
     }
 
     /** @inheritdoc */
-    protected renderComponent(): JSX.Element {
+    public render(operativeProps?: Partial<TOperativeProps & ICommonInputElementProps>): JSX.Element {
+        return super.render(operativeProps);
+    }
+
+    /** @inheritdoc */
+    protected renderComponent(overriddenProps?: Partial<TOperativeProps & ICommonInputElementProps>): JSX.Element {
+        const operativeProps = { ...this.componentProps, ...overriddenProps };
+
         return (
-            <div className={combineClasses('tas-input-element', this._configuration?.className)}>
+            <div className={combineClasses('tas-input-element', operativeProps.className)}>
                 <div className="tas-input-element-content">
                     <SingleValueInputElementWrapper
                         internalComponent={this.componentToRender}
                         renderErrors={this._configuration?.renderErrors}
                         loadingIndicator={this._configuration?.loadingComponent}
                         inputProps={{
-                            label: this._configuration?.label,
+                            label: operativeProps.label,
                             value: this.value,
                             isRequired: this._configuration.isRequired,
                             renderRequiredIndicator: this._configuration?.isRequired && this._configuration?.renderRequiredIndicator,
@@ -143,7 +151,7 @@ export class SingleValueInputElement<TValue, TOperativeProps, TDynamicProps = un
                             onChange: (newValue: TValue): void => this.setValue(newValue),
                             invalidateInput: this.invalidateInput
                         }}
-                        operativeProps={this.componentProps}
+                        operativeProps={operativeProps}
                         initialDynamicProps={this._dynamicProps}
                         isInitiallyLoading={this.isLoading}
                         isInitiallyVisible={this.isVisible}
@@ -168,14 +176,12 @@ export class SingleValueInputElement<TValue, TOperativeProps, TDynamicProps = un
 
     /** @inheritdoc */
     public validate(): void {
-        if (!!this._configuration?.shouldExecuteValidation && this._configuration.shouldExecuteValidation() === false) return;
-
         let errorMessage: FormText = undefined;
 
         if (this._configuration?.isRequired && !this.valueIsValid()) {
             // If a value is required but the input field is empty.
             errorMessage = this._configuration?.requiredValidationMessage || `The field is required`;
-        } else if (this._configuration?.isRequired || this.value || this._configuration?.executeAllValidations) {
+        } else if (this._configuration?.isRequired || this.value) {
             // If a value is provided.
             for (const validationRule of this.validationRules) {
                 const currentError = validationRule(this.value);

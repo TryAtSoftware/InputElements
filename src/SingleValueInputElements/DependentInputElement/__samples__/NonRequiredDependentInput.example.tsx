@@ -9,7 +9,7 @@ import {
     UpdateCallback,
     getFormState
 } from '@try-at-software/input-elements';
-import { PrimaryButton } from '@fluentui/react';
+import { Button } from '@fluentui/react-components';
 import * as React from 'react';
 
 interface INonRequiredDependentInputSampleState {
@@ -29,13 +29,12 @@ export default class NonRequiredDependentInputSample extends React.Component<unk
         for (let i = 0; i < 10; i++) options.push(i.toString());
 
         this._principalInput = new SingleValueInputElement<string, IBaseInputElementProps, IDropdownInputProps>(
-            {
-                isRequired: true,
-                renderRequiredIndicator: true,
-                label: 'Principal dropdown with non-required dependency (required, without error handling)'
-            },
+            { isRequired: true, renderRequiredIndicator: true },
             DropdownInput,
-            { placeholder: 'When you change the value, the dependent dropdown will appear.' },
+            {
+                label: 'Principal dropdown with non-required dependency (required, without error handling)',
+                placeholder: 'When you change the value, the dependent dropdown will appear.'
+            },
             this.updateForm
         );
         this._principalInput.changeDynamicProps({
@@ -43,9 +42,12 @@ export default class NonRequiredDependentInputSample extends React.Component<unk
         });
 
         this._dependentInput = new SingleValueInputElement<string, IBaseInputElementProps, IDropdownInputProps>(
-            { isRequired: false, label: 'Dependent dropdown (not required, without error handling)' },
+            { isRequired: false },
             DropdownInput,
-            { placeholder: 'This input element is not required, so the button is already enabled.' },
+            {
+                label: 'Dependent dropdown (not required, without error handling)',
+                placeholder: 'This input element is not required, so the button is already enabled.'
+            },
             this.updateForm
         );
 
@@ -90,7 +92,9 @@ export default class NonRequiredDependentInputSample extends React.Component<unk
             <div className="sample-group basic-dropdown-input">
                 {this._principalInput.render()}
                 {this._dependentInput.render()}
-                <PrimaryButton text="Submit" disabled={!this.state.isValid || !this.state.hasChanges} onClick={this.printValues} />
+                <Button appearance="primary" disabled={!this.state.isValid || !this.state.hasChanges} onClick={this.printValues}>
+                    Submit
+                </Button>
             </div>
         );
     }

@@ -1,7 +1,10 @@
-import { initializeIcons } from '@fluentui/react';
+import { FluentProvider, webLightTheme } from '@fluentui/react-components';
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import App from './App';
 
-initializeIcons();
-ReactDOM.render(<App />, document.getElementById('root'));
+createRoot(document.getElementById('root')).render(
+    <FluentProvider theme={webLightTheme}>
+        <App />
+    </FluentProvider>
+);

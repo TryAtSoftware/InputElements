@@ -6,7 +6,7 @@ import {
     UpdateCallback,
     ZeroIsValidComparator
 } from '@try-at-software/input-elements';
-import { PrimaryButton } from '@fluentui/react';
+import { Button } from '@fluentui/react-components';
 import * as React from 'react';
 
 interface IDecimalNumberInputSampleState {
@@ -21,14 +21,10 @@ export default class DecimalNumberInputSample extends React.Component<unknown, I
         super(props);
 
         this._numberInput = new SingleValueInputElement<number, INumberInputProps>(
-            {
-                isRequired: true,
-                renderRequiredIndicator: true,
-                label: 'Decimal numeric input (required, without error handling)',
-                comparator: new ZeroIsValidComparator()
-            },
+            { isRequired: true, renderRequiredIndicator: true, comparator: new ZeroIsValidComparator() },
             NumberInput,
             {
+                label: 'Decimal numeric input (required, without error handling)',
                 placeholder: 'When you enter some number, the button will become enabled.',
                 handleDecimalValues: true
             },
@@ -54,11 +50,13 @@ export default class DecimalNumberInputSample extends React.Component<unknown, I
         return (
             <div className="sample-group decimal-numeric-input">
                 {this._numberInput.render()}
-                <PrimaryButton
-                    text="Submit"
+                <Button
+                    appearance="primary"
                     disabled={!this.state.isValid || !this.state.hasChanges}
                     onClick={(): void => console.log(this._numberInput.value)}
-                />
+                >
+                    Submit
+                </Button>
             </div>
         );
     }

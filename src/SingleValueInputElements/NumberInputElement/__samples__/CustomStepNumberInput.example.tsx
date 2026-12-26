@@ -6,7 +6,7 @@ import {
     UpdateCallback,
     ZeroIsValidComparator
 } from '@try-at-software/input-elements';
-import { PrimaryButton } from '@fluentui/react';
+import { Button } from '@fluentui/react-components';
 import * as React from 'react';
 
 interface ICustomStepNumberInputSampleState {
@@ -21,14 +21,10 @@ export default class CustomStepNumberInputSample extends React.Component<unknown
         super(props);
 
         this._numberInput = new SingleValueInputElement<number, INumberInputProps>(
-            {
-                isRequired: true,
-                renderRequiredIndicator: true,
-                label: 'Numeric input with custom step (required, without error handling)',
-                comparator: new ZeroIsValidComparator()
-            },
+            { isRequired: true, renderRequiredIndicator: true, comparator: new ZeroIsValidComparator() },
             NumberInput,
             {
+                label: 'Numeric input with custom step (required, without error handling)',
                 placeholder: 'When you enter some number, the button will become enabled.',
                 step: 10
             },
@@ -54,11 +50,13 @@ export default class CustomStepNumberInputSample extends React.Component<unknown
         return (
             <div className="sample-group custom-step-numeric-input">
                 {this._numberInput.render()}
-                <PrimaryButton
-                    text="Submit"
+                <Button
+                    appearance="primary"
                     disabled={!this.state.isValid || !this.state.hasChanges}
                     onClick={(): void => console.log(this._numberInput.value)}
-                />
+                >
+                    Submit
+                </Button>
             </div>
         );
     }

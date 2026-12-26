@@ -3,12 +3,13 @@ import {
     ArrayComparator,
     IChangingInputElement,
     IdentityPicker,
+    IIdentity,
     IIdentityPickerProps,
     IValueInputElement,
     SingleValueInputElement,
     UpdateCallback
 } from '@try-at-software/input-elements';
-import { Checkbox, IPersonaProps, PrimaryButton } from '@fluentui/react';
+import { Button, Checkbox } from '@fluentui/react-components';
 import { people } from './ExampleData';
 
 interface IIdentityPickerWithInitialValueSampleState {
@@ -17,13 +18,13 @@ interface IIdentityPickerWithInitialValueSampleState {
 }
 
 export default class IdentityPickerWithInitialValueSample extends React.Component<unknown, IIdentityPickerWithInitialValueSampleState> {
-    private _identityPicker: IValueInputElement<IPersonaProps[]> & IChangingInputElement<IPersonaProps[]>;
+    private _identityPicker: IValueInputElement<IIdentity[]> & IChangingInputElement<IIdentity[]>;
 
     public constructor(props: unknown) {
         super(props);
 
-        this._identityPicker = new SingleValueInputElement<IPersonaProps[], IIdentityPickerProps>(
-            { isRequired: true, comparator: new ArrayComparator<IPersonaProps>() },
+        this._identityPicker = new SingleValueInputElement<IIdentity[], IIdentityPickerProps>(
+            { isRequired: true, comparator: new ArrayComparator<IIdentity>() },
             IdentityPicker,
             {
                 getTextFromItem: this._getTextFromItem,
@@ -58,24 +59,26 @@ export default class IdentityPickerWithInitialValueSample extends React.Componen
                 {this._identityPicker.render()}
                 <Checkbox label="Is valid" checked={this._identityPicker.isValid} disabled={true} />
                 <Checkbox label="Has changes" checked={this._identityPicker.hasChanges} disabled={true} />
-                <PrimaryButton
-                    text="Submit"
+                <Button
+                    appearance="primary"
                     disabled={!this._identityPicker.isValid || !this._identityPicker.hasChanges}
                     onClick={(): void => console.log(this._identityPicker.value)}
-                />
+                >
+                    Submit
+                </Button>
             </div>
         );
     }
 
-    private _returnMostRecentlyUsed = (currentPersonas: IPersonaProps[]): Promise<IPersonaProps[]> => {
+    private _returnMostRecentlyUsed = (currentPersonas: IIdentity[]): Promise<IIdentity[]> => {
         return Promise.resolve(this._removeDuplicates(people, currentPersonas));
     };
 
-    private _onFilterChanged = (filterText: string, currentPersonas: IPersonaProps[]): Promise<IPersonaProps[]> => {
-        let personas: IPersonaProps[] = [];
+    private _onFilterChanged = (filterText: string, currentPersonas: IIdentity[]): Promise<IIdentity[]> => {
+        let personas: IIdentity[] = [];
 
         if (filterText) {
-            let filteredPersonas: IPersonaProps[] = this._filterPersonasByText(filterText);
+            let filteredPersonas: IIdentity[] = this._filterPersonasByText(filterText);
 
             filteredPersonas = this._removeDuplicates(filteredPersonas, currentPersonas);
             personas = filteredPersonas;
@@ -84,21 +87,21 @@ export default class IdentityPickerWithInitialValueSample extends React.Componen
         return Promise.resolve(personas);
     };
 
-    private _filterPersonasByText = (filterText: string): IPersonaProps[] => {
+    private _filterPersonasByText = (filterText: string): IIdentity[] => {
         return people.filter((item): boolean => item.text.toLowerCase().indexOf(filterText.toLowerCase()) === 0);
     };
 
-    private _removeDuplicates = (personas: IPersonaProps[], possibleDupes: IPersonaProps[]): IPersonaProps[] => {
+    private _removeDuplicates = (personas: IIdentity[], possibleDupes: IIdentity[]): IIdentity[] => {
         return personas.filter((persona): boolean => !this._listContainsPersona(persona, possibleDupes));
     };
 
-    private _listContainsPersona = (persona: IPersonaProps, personas: IPersonaProps[]): boolean => {
+    private _listContainsPersona = (persona: IIdentity, personas: IIdentity[]): boolean => {
         if (!personas || !personas.length || personas.length === 0) return false;
 
         return personas.filter((item): boolean => item.text === persona.text).length > 0;
     };
 
-    private _getTextFromItem = (item: IPersonaProps): string => {
+    private _getTextFromItem = (item: IIdentity): string => {
         return item?.text;
     };
 }

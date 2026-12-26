@@ -8,7 +8,7 @@ import {
     SingleValueInputElement,
     UpdateCallback
 } from '@try-at-software/input-elements';
-import { PrimaryButton } from '@fluentui/react';
+import { Button } from '@fluentui/react-components';
 import * as React from 'react';
 
 interface ICustomVisualizationSequentialDependenciesSampleState {
@@ -30,13 +30,12 @@ export default class CustomVisualizationSequentialDependenciesSample extends Rea
         for (let i = 0; i < 10; i++) options.push(i.toString());
 
         const principalInput = new SingleValueInputElement<string, IBaseInputElementProps, IDropdownInputProps>(
-            {
-                isRequired: true,
-                renderErrors: true,
-                label: 'Principal dropdown with sequential dependencies (required, without error handling)'
-            },
+            { isRequired: true, renderErrors: true },
             DropdownInput,
-            { placeholder: 'When you change the value, the dependent dropdown will appear.' },
+            {
+                label: 'Principal dropdown with sequential dependencies (required, without error handling)',
+                placeholder: 'When you change the value, the dependent dropdown will appear.'
+            },
             this.updateForm
         );
         principalInput.changeDynamicProps({
@@ -48,9 +47,12 @@ export default class CustomVisualizationSequentialDependenciesSample extends Rea
         let previousElement: ISingleValueInputElement<string> = principalInput;
         for (let i = 0; i < dependentElementsCount; i++) {
             const dependentInput = new SingleValueInputElement<string, IBaseInputElementProps, IDropdownInputProps>(
-                { isRequired: true, label: `Dependent dropdown #${i + 1} (required, without error handling)` },
+                { isRequired: true },
                 DropdownInput,
-                { placeholder: 'The next sequentially dependent input element will appear after you enter some value here.' },
+                {
+                    label: `Dependent dropdown #${i + 1} (required, without error handling)`,
+                    placeholder: 'The next sequentially dependent input element will appear after you enter some value here.'
+                },
                 this.updateForm
             );
 
@@ -94,7 +96,9 @@ export default class CustomVisualizationSequentialDependenciesSample extends Rea
                         <React.Fragment key={index}>{x.render()}</React.Fragment>
                     )
                 )}
-                <PrimaryButton text="Submit" disabled={!this.state.isValid || !this.state.hasChanges} onClick={this.printValues} />
+                <Button appearance="primary" disabled={!this.state.isValid || !this.state.hasChanges} onClick={this.printValues}>
+                    Submit
+                </Button>
             </div>
         );
     }

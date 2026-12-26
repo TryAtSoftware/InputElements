@@ -1,7 +1,8 @@
-import { IPersonaProps, PrimaryButton } from '@fluentui/react';
+import { Button } from '@fluentui/react-components';
 import {
     ArrayComparator,
     IdentityPicker,
+    IIdentity,
     IIdentityPickerProps,
     IValueInputElement,
     SingleValueInputElement,
@@ -16,15 +17,16 @@ interface IIdentityPickerSampleState {
 }
 
 export default class IdentityPickerSample extends React.Component<unknown, IIdentityPickerSampleState> {
-    private _identityPicker: IValueInputElement<IPersonaProps[]>;
+    private _identityPicker: IValueInputElement<IIdentity[]>;
 
     public constructor(props: unknown) {
         super(props);
 
-        this._identityPicker = new SingleValueInputElement<IPersonaProps[], IIdentityPickerProps>(
-            { isRequired: true, label: 'Basic identity picker', comparator: new ArrayComparator<IPersonaProps>() },
+        this._identityPicker = new SingleValueInputElement<IIdentity[], IIdentityPickerProps>(
+            { isRequired: true, comparator: new ArrayComparator<IIdentity>() },
             IdentityPicker,
             {
+                label: 'Basic identity picker',
                 getTextFromItem: this._getTextFromItem,
                 onEmptyResolveSuggestions: this._returnMostRecentlyUsed,
                 onResolveSuggestions: this._onFilterChanged,
@@ -52,24 +54,26 @@ export default class IdentityPickerSample extends React.Component<unknown, IIden
         return (
             <div className="sample-group basic-identity-picker-input">
                 {this._identityPicker.render()}
-                <PrimaryButton
-                    text="Submit"
+                <Button
+                    appearance="primary"
                     disabled={!this._identityPicker.isValid}
                     onClick={(): void => console.log(this._identityPicker.value)}
-                />
+                >
+                    Submit
+                </Button>
             </div>
         );
     }
 
-    private _returnMostRecentlyUsed = (currentPersonas: IPersonaProps[]): Promise<IPersonaProps[]> => {
+    private _returnMostRecentlyUsed = (currentPersonas: IIdentity[]): Promise<IIdentity[]> => {
         return Promise.resolve(this._removeDuplicates(people, currentPersonas));
     };
 
-    private _onFilterChanged = (filterText: string, currentPersonas: IPersonaProps[]): Promise<IPersonaProps[]> => {
-        let personas: IPersonaProps[] = [];
+    private _onFilterChanged = (filterText: string, currentPersonas: IIdentity[]): Promise<IIdentity[]> => {
+        let personas: IIdentity[] = [];
 
         if (filterText) {
-            let filteredPersonas: IPersonaProps[] = this._filterPersonasByText(filterText);
+            let filteredPersonas: IIdentity[] = this._filterPersonasByText(filterText);
 
             filteredPersonas = this._removeDuplicates(filteredPersonas, currentPersonas);
             personas = filteredPersonas;
@@ -78,21 +82,21 @@ export default class IdentityPickerSample extends React.Component<unknown, IIden
         return Promise.resolve(personas);
     };
 
-    private _filterPersonasByText = (filterText: string): IPersonaProps[] => {
+    private _filterPersonasByText = (filterText: string): IIdentity[] => {
         return people.filter((item): boolean => item.text.toLowerCase().indexOf(filterText.toLowerCase()) === 0);
     };
 
-    private _removeDuplicates = (personas: IPersonaProps[], possibleDupes: IPersonaProps[]): IPersonaProps[] => {
+    private _removeDuplicates = (personas: IIdentity[], possibleDupes: IIdentity[]): IIdentity[] => {
         return personas.filter((persona): boolean => !this._listContainsPersona(persona, possibleDupes));
     };
 
-    private _listContainsPersona = (persona: IPersonaProps, personas: IPersonaProps[]): boolean => {
+    private _listContainsPersona = (persona: IIdentity, personas: IIdentity[]): boolean => {
         if (!personas || !personas.length || personas.length === 0) return false;
 
         return personas.filter((item): boolean => item.text === persona.text).length > 0;
     };
 
-    private _getTextFromItem = (item: IPersonaProps): string => {
+    private _getTextFromItem = (item: IIdentity): string => {
         return item?.text;
     };
 }

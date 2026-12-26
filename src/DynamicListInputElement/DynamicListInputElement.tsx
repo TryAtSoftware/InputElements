@@ -3,7 +3,12 @@ import { ExtendedInputElement } from '../ExtendedInputElement';
 import { UpdateCallback } from '../IInputElement';
 import { ValidationRule } from '../IValueInputElement';
 import { ISingleValueInputElement } from '../SingleValueInputElements';
-import { IDynamicListInputElement, IDynamicValueChange, InternalDynamicInput } from './IDynamicListInputElement';
+import {
+    IDynamicListInputElement,
+    IDynamicListInputElementProps,
+    IDynamicValueChange,
+    InternalDynamicInput
+} from './IDynamicListInputElement';
 import { IDynamicListInputElementConfiguration } from './IDynamicListInputElementConfiguration';
 import { DynamicListInputElementWrapper } from './InternalPresentationComponents/DynamicListInputElementWrapper';
 import { DynamicListMenu, IDynamicListMenuOption } from './Menu';
@@ -72,10 +77,15 @@ export class DynamicListInputElement<TValue>
     }
 
     /** @inheritdoc */
-    protected renderComponent(): JSX.Element {
+    public render(props?: IDynamicListInputElementProps): JSX.Element {
+        return super.render(props);
+    }
+
+    /** @inheritdoc */
+    protected renderComponent(props?: IDynamicListInputElementProps): JSX.Element {
         return (
             <DynamicListInputElementWrapper
-                className={this._configuration.className}
+                className={props?.className}
                 inputs={this.filterInputs()}
                 renderMenu={this.renderMenu}
                 renderFooterMenu={this.renderFooterMenu}
@@ -120,7 +130,7 @@ export class DynamicListInputElement<TValue>
                 onAddClicked={this.onAddNewValue}
                 insertButtonConfig={{
                     className: this._configuration?.addButtonConfig?.className,
-                    iconName: this._configuration?.addButtonConfig?.iconName,
+                    icon: this._configuration?.addButtonConfig?.icon,
                     label: this._configuration?.addButtonConfig?.label || 'Add new element',
                     isEnabled: true,
                     show: true

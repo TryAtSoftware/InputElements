@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Checkbox, PrimaryButton, Stack } from '@fluentui/react';
+import { Button, Checkbox } from '@fluentui/react-components';
 import {
     DropdownHelper,
     DropdownInput,
@@ -29,9 +29,12 @@ export default class LoadingDependentInputSample extends React.Component<unknown
         for (let i = 0; i < 10; i++) options.push(i.toString());
 
         this._principalInput = new SingleValueInputElement<string, IBaseInputElementProps, IDropdownInputProps>(
-            { isRequired: true, label: 'Loading principal dropdown (required, without error handling)' },
+            { isRequired: true },
             DropdownInput,
-            { placeholder: 'When you change the value, the dependent dropdown will appear.' },
+            {
+                label: 'Loading principal dropdown (required, without error handling)',
+                placeholder: 'When you change the value, the dependent dropdown will appear.'
+            },
             this.updateForm
         );
         this._principalInput.changeDynamicProps({
@@ -39,9 +42,12 @@ export default class LoadingDependentInputSample extends React.Component<unknown
         });
 
         this._dependentInput = new SingleValueInputElement<string, IBaseInputElementProps, IDropdownInputProps>(
-            { isRequired: true, label: 'Dependent dropdown (required, without error handling)' },
+            { isRequired: true },
             DropdownInput,
-            { placeholder: 'When you change the value, the button will become enabled and this message will disappear.' },
+            {
+                label: 'Dependent dropdown (required, without error handling)',
+                placeholder: 'When you change the value, the button will become enabled and this message will disappear.'
+            },
             this.updateForm
         );
 
@@ -81,11 +87,13 @@ export default class LoadingDependentInputSample extends React.Component<unknown
             <div className="sample-group basic-dropdown-input">
                 {this._principalInput.render()}
                 {this._dependentInput.render()}
-                <PrimaryButton text="Submit" disabled={!this.state.isValid || !this.state.hasChanges} onClick={this.printValues} />
-                <Stack horizontal tokens={{ childrenGap: 50 }}>
+                <Button appearance="primary" disabled={!this.state.isValid || !this.state.hasChanges} onClick={this.printValues}>
+                    Submit
+                </Button>
+                <div className="sample-row">
                     <Checkbox label="Is valid" checked={this.state.isValid} disabled={true} />
                     <Checkbox label="Has changes" checked={this.state.hasChanges} disabled={true} />
-                </Stack>
+                </div>
             </div>
         );
     }

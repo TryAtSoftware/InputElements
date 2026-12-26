@@ -9,7 +9,7 @@ import {
     UpdateCallback,
     getFormState
 } from '@try-at-software/input-elements';
-import { Checkbox, PrimaryButton } from '@fluentui/react';
+import { Button, Checkbox } from '@fluentui/react-components';
 import * as React from 'react';
 
 interface IDependentInputSampleState {
@@ -29,9 +29,12 @@ export default class DependentInputSample extends React.Component<unknown, IDepe
         for (let i = 0; i < 10; i++) options.push(i.toString());
 
         this._principalInput = new SingleValueInputElement<string, IBaseInputElementProps, IDropdownInputProps>(
-            { isRequired: true, label: 'Principal dropdown (required, without error handling)' },
+            { isRequired: true },
             DropdownInput,
-            { placeholder: 'When you change the value, the dependent dropdown will appear.' },
+            {
+                label: 'Principal dropdown (required, without error handling)',
+                placeholder: 'When you change the value, the dependent dropdown will appear.'
+            },
             this.updateForm
         );
         this._principalInput.changeDynamicProps({
@@ -39,9 +42,12 @@ export default class DependentInputSample extends React.Component<unknown, IDepe
         });
 
         this._dependentInput = new SingleValueInputElement<string, IBaseInputElementProps, IDropdownInputProps>(
-            { isRequired: true, label: 'Dependent dropdown (required, without error handling)' },
+            { isRequired: true },
             DropdownInput,
-            { placeholder: 'When you change the value, the button will become enabled and this message will disappear.' },
+            {
+                label: 'Dependent dropdown (required, without error handling)',
+                placeholder: 'When you change the value, the button will become enabled and this message will disappear.'
+            },
             this.updateForm
         );
 
@@ -86,7 +92,9 @@ export default class DependentInputSample extends React.Component<unknown, IDepe
             <div className="sample-group basic-dropdown-input">
                 {this._principalInput.render()}
                 {this._dependentInput.render()}
-                <PrimaryButton text="Submit" disabled={!this._dependentInput.isValid} onClick={this.printValues} />
+                <Button appearance="primary" disabled={!this._dependentInput.isValid} onClick={this.printValues}>
+                    Submit
+                </Button>
                 <Checkbox label="Is valid" checked={this.state.isValid} disabled={true} />
                 <Checkbox label="Has changes" checked={this.state.hasChanges} disabled={true} />
             </div>

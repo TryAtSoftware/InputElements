@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { DefaultButton } from '@fluentui/react';
+import { Button } from '@fluentui/react-components';
+import { DismissRegular } from '@fluentui/react-icons/lib/atoms/svg/dismiss';
 
 interface IClearButtonProps {
     className?: string;
@@ -10,6 +11,15 @@ interface IClearButtonProps {
 export class ClearButton extends React.Component<IClearButtonProps> {
     public render(): JSX.Element {
         const { className, isDisabled, onClick } = this.props;
-        return <DefaultButton className={className} disabled={isDisabled} iconProps={{ iconName: 'Clear' }} onClick={onClick} />;
+        return (
+            <Button
+                className={className}
+                appearance="subtle"
+                aria-label="Clear"
+                disabled={isDisabled}
+                icon={<DismissRegular />}
+                onClick={onClick}
+            />
+        );
     }
 }

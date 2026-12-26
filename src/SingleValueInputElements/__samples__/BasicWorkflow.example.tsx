@@ -1,4 +1,4 @@
-import { Checkbox } from '@fluentui/react';
+import { Checkbox } from '@fluentui/react-components';
 import { IInputElement, prepareInputElement, TextInput, UpdateCallback } from '@try-at-software/input-elements';
 import * as React from 'react';
 
@@ -13,10 +13,10 @@ export default class BasicWorkflowSample extends React.Component<unknown, IBasic
     public constructor(props: unknown) {
         super(props);
 
-        this._inputElement = prepareInputElement<string>(
-            { isRequired: true, label: 'Required input element' },
-            this.updateForm
-        ).materialize(TextInput, { placeholder: 'Enter some value and observe how the checkboxes will react to it.' });
+        this._inputElement = prepareInputElement<string>({ isRequired: true }, this.updateForm).materialize(TextInput, {
+            label: 'Required input element',
+            placeholder: 'Enter some value and observe how the checkboxes will react to it.'
+        });
 
         this.state = {
             isValid: this._inputElement.isValid,

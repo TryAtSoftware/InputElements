@@ -9,7 +9,7 @@ import {
     UpdateCallback,
     getFormState
 } from '@try-at-software/input-elements';
-import { PrimaryButton } from '@fluentui/react';
+import { Button } from '@fluentui/react-components';
 
 interface ISequentialDependenciesSampleState {
     isValid: boolean;
@@ -27,9 +27,12 @@ export default class SequentialDependenciesSample extends React.Component<unknow
         for (let i = 0; i < 10; i++) options.push(i.toString());
 
         const principalInput = new SingleValueInputElement<string, IBaseInputElementProps, IDropdownInputProps>(
-            { isRequired: true, label: 'Principal dropdown with sequential dependencies (required, without error handling)' },
+            { isRequired: true },
             DropdownInput,
-            { placeholder: 'When you change the value, the dependent dropdown will appear.' },
+            {
+                label: 'Principal dropdown with sequential dependencies (required, without error handling)',
+                placeholder: 'When you change the value, the dependent dropdown will appear.'
+            },
             this.updateForm
         );
         principalInput.changeDynamicProps({
@@ -41,9 +44,12 @@ export default class SequentialDependenciesSample extends React.Component<unknow
         let previousElement: ISingleValueInputElement<string> = principalInput;
         for (let i = 0; i < dependentElementsCount; i++) {
             const dependentInput = new SingleValueInputElement<string, IBaseInputElementProps, IDropdownInputProps>(
-                { isRequired: true, label: `Dependent dropdown #${i + 1} (required, without error handling)` },
+                { isRequired: true },
                 DropdownInput,
-                { placeholder: 'The next sequentially dependent input element will appear after you enter some value here.' },
+                {
+                    label: `Dependent dropdown #${i + 1} (required, without error handling)`,
+                    placeholder: 'The next sequentially dependent input element will appear after you enter some value here.'
+                },
                 this.updateForm
             );
 
@@ -93,7 +99,9 @@ export default class SequentialDependenciesSample extends React.Component<unknow
                         <React.Fragment key={index}>{x.render()}</React.Fragment>
                     )
                 )}
-                <PrimaryButton text="Submit" disabled={this._allInputs.some((x): boolean => !x?.isValid)} onClick={this.printValues} />
+                <Button appearance="primary" disabled={this._allInputs.some((x): boolean => !x?.isValid)} onClick={this.printValues}>
+                    Submit
+                </Button>
             </div>
         );
     }
