@@ -1,11 +1,11 @@
-import { MessageBar, MessageBarType } from '@fluentui/react';
+import { MessageBar, MessageBarBody } from '@fluentui/react-components';
 import * as React from 'react';
 import { FormTextRenderer } from './FormTextRenderer';
-import { FormText } from './Types';
+import { ErrorSeverity, FormText } from './Types';
 
 interface IErrorRendererProps {
     error: FormText;
-    messageBarType: MessageBarType;
+    messageBarType: ErrorSeverity;
 }
 
 const ErrorRendererComponent = (props: IErrorRendererProps): JSX.Element => {
@@ -13,8 +13,10 @@ const ErrorRendererComponent = (props: IErrorRendererProps): JSX.Element => {
     if (!error) return null;
 
     return (
-        <MessageBar messageBarType={MessageBarType.warning}>
-            <FormTextRenderer text={error} />
+        <MessageBar intent="warning" layout="multiline">
+            <MessageBarBody>
+                <FormTextRenderer text={error} />
+            </MessageBarBody>
         </MessageBar>
     );
 };

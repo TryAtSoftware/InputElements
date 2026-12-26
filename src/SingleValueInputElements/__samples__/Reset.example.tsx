@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { ISingleValueInputElement, ITextInputProps, ResetValueOptions, TextInput, UpdateCallback } from '@try-at-software/input-elements';
-import { Checkbox, PrimaryButton, Stack } from '@fluentui/react';
+import { Button, Checkbox } from '@fluentui/react-components';
 import { getFormState, prepareInputElement } from '../../Utilities';
 import { IInputElement } from '../../IInputElement';
 
@@ -18,16 +18,16 @@ export default class ResetSample extends React.Component<unknown, IResetSampleSt
     public constructor(props: unknown) {
         super(props);
 
-        this._inputElementWithInitialValue = prepareInputElement<string>(
-            { isRequired: true, label: 'Required input element with initial value' },
-            this.updateForm
-        ).materialize(TextInput, { placeholder: 'Examine the reset behavior of the input element.' });
+        this._inputElementWithInitialValue = prepareInputElement<string>({ isRequired: true }, this.updateForm).materialize(TextInput, {
+            label: 'Required input element with initial value',
+            placeholder: 'Examine the reset behavior of the input element.'
+        });
         this._inputElementWithInitialValue.setInitialValue('Initial value');
 
-        this._inputElementWithoutInitialValue = prepareInputElement<string>(
-            { isRequired: true, label: 'Required input element without initial value' },
-            this.updateForm
-        ).materialize(TextInput, { placeholder: 'Examine the reset behavior of the input element.' });
+        this._inputElementWithoutInitialValue = prepareInputElement<string>({ isRequired: true }, this.updateForm).materialize(TextInput, {
+            label: 'Required input element without initial value',
+            placeholder: 'Examine the reset behavior of the input element.'
+        });
 
         this._allInputs = [this._inputElementWithInitialValue, this._inputElementWithoutInitialValue];
 
@@ -54,11 +54,17 @@ export default class ResetSample extends React.Component<unknown, IResetSampleSt
                 <Checkbox label="Is valid" checked={this.state.isValid} disabled={true} />
                 <Checkbox label="Has changes" checked={this.state.hasChanges} disabled={true} />
 
-                <Stack horizontal tokens={{ childrenGap: 5 }}>
-                    <PrimaryButton text="Reset" onClick={this.resetInput} />
-                    <PrimaryButton text="Reset (hard)" onClick={this.hardResetInput} />
-                    <PrimaryButton text="Submit" onClick={this.submit} />
-                </Stack>
+                <div className="sample-row">
+                    <Button appearance="primary" onClick={this.resetInput}>
+                        Reset
+                    </Button>
+                    <Button appearance="primary" onClick={this.hardResetInput}>
+                        Reset (hard)
+                    </Button>
+                    <Button appearance="primary" onClick={this.submit}>
+                        Submit
+                    </Button>
+                </div>
             </div>
         );
     }

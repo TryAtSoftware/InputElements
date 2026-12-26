@@ -19,13 +19,13 @@ export abstract class InputElement implements IInputElement {
     public abstract hasChanges: boolean;
 
     /** @inheritdoc */
-    public render(): JSX.Element {
+    public render(operativeProps?: unknown): JSX.Element {
         this._isRendered = true;
 
-        return this.renderComponent();
+        return this.renderComponent(operativeProps);
     }
 
-    protected abstract renderComponent(): JSX.Element;
+    protected abstract renderComponent(operativeProps?: unknown): JSX.Element;
 
     /** @inheritdoc */
     public update: UpdateCallback = (): void => {

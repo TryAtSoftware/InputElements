@@ -1,364 +1,243 @@
-import { IPersonaProps, PersonaPresence } from '@fluentui/react';
+import { IIdentity } from '@try-at-software/input-elements';
 
-export const people: (IPersonaProps & { key: string | number })[] = [
+export const people: IIdentity[] = [
     {
-        key: 1,
-        imageInitials: 'PV',
+        key: '1',
         text: 'Annie Lindqvist',
         secondaryText: 'Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.online
+        presence: 'available'
     },
     {
-        key: 2,
-        imageInitials: 'AR',
+        key: '2',
         text: 'Aaron Reid',
         secondaryText: 'Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.busy
+        presence: 'busy'
     },
     {
-        key: 3,
-        imageInitials: 'AL',
+        key: '3',
         text: 'Alex Lundberg',
         secondaryText: 'Software Developer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.dnd
+        presence: 'do-not-disturb'
     },
     {
-        key: 4,
-        imageInitials: 'RK',
+        key: '4',
         text: 'Roko Kolar',
         secondaryText: 'Financial Analyst',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.offline
+        presence: 'offline'
     },
     {
-        key: 5,
-        imageInitials: 'CB',
+        key: '5',
         text: 'Christian Bergqvist',
         secondaryText: 'Sr. Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.online
+        presence: 'available'
     },
     {
-        key: 6,
-        imageInitials: 'VL',
+        key: '6',
         text: 'Valentina Lovric',
         secondaryText: 'Design Developer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.online
+        presence: 'available'
     },
     {
-        key: 7,
-        imageInitials: 'MS',
+        key: '7',
         text: 'Maor Sharett',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.away
+        presence: 'away'
     },
     {
-        key: 8,
-        imageInitials: 'PV',
+        key: '8',
         text: 'Anny Lindqvist',
         secondaryText: 'Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.busy
+        presence: 'busy'
     },
     {
-        key: 9,
-        imageInitials: 'AR',
+        key: '9',
         text: 'Aron Reid',
         secondaryText: 'Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.dnd
+        presence: 'do-not-disturb'
     },
     {
-        key: 10,
-        imageInitials: 'AL',
+        key: '10',
         text: 'Alix Lundberg',
         secondaryText: 'Software Developer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.offline
+        presence: 'offline'
     },
     {
-        key: 11,
-        imageInitials: 'RK',
+        key: '11',
         text: 'Roko Kular',
-        secondaryText: 'Financial Analyst',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.none
+        secondaryText: 'Financial Analyst'
     },
     {
-        key: 12,
-        imageInitials: 'CB',
+        key: '12',
         text: 'Christian Bergqvest',
         secondaryText: 'Sr. Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.busy
+        presence: 'busy'
     },
     {
-        key: 13,
-        imageInitials: 'VL',
+        key: '13',
         text: 'Valintina Lovric',
         secondaryText: 'Design Developer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.busy
+        presence: 'busy'
     },
     {
-        key: 14,
-        imageInitials: 'MS',
+        key: '14',
         text: 'Maor Sharet',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.blocked
+        presence: 'blocked'
     },
     {
-        key: 15,
-        imageInitials: 'VL',
+        key: '15',
         text: 'Anny Lindqvest',
         secondaryText: 'SDE',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.blocked
+        presence: 'blocked'
     },
     {
-        key: 16,
-        imageInitials: 'MS',
+        key: '16',
         text: 'Alix Lunberg',
         secondaryText: 'SE',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.away
+        presence: 'away'
     },
     {
-        key: 17,
-        imageInitials: 'VL',
+        key: '17',
         text: 'Annie Lindqvest',
         secondaryText: 'SDET',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.online
+        presence: 'available'
     },
     {
-        key: 18,
-        imageInitials: 'MS',
+        key: '18',
         text: 'Alixander Lundberg',
         secondaryText: 'Senior Manager of SDET',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.offline
+        presence: 'offline'
     },
     {
-        key: 19,
-        imageInitials: 'VL',
+        key: '19',
         text: 'Anny Lundqvist',
         secondaryText: 'Junior Manager of Software',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.away
+        presence: 'away'
     },
     {
-        key: 20,
-        imageInitials: 'MS',
+        key: '20',
         text: 'Maor Shorett',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.blocked
+        presence: 'blocked'
     },
     {
-        key: 21,
-        imageInitials: 'VL',
+        key: '21',
         text: 'Valentina Lovrics',
         secondaryText: 'Design Developer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.online
+        presence: 'available'
     },
     {
-        key: 22,
-        imageInitials: 'MS',
+        key: '22',
         text: 'Maor Sharet',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.online
+        presence: 'available'
     },
     {
-        key: 23,
-        imageInitials: 'VL',
+        key: '23',
         text: 'Valentina Lovrecs',
         secondaryText: 'Design Developer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.blocked
+        presence: 'blocked'
     },
     {
-        key: 24,
-        imageInitials: 'MS',
+        key: '24',
         text: 'Maor Sharitt',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.offline
+        presence: 'offline'
     },
     {
-        key: 25,
-        imageInitials: 'MS',
+        key: '25',
         text: 'Maor Shariett',
         secondaryText: 'Design Developer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 3:00pm',
-        presence: PersonaPresence.online
+        presence: 'available'
     },
     {
-        key: 26,
-        imageInitials: 'AL',
+        key: '26',
         text: 'Alix Lundburg',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 3:00pm',
-        presence: PersonaPresence.away
+        presence: 'away'
     },
     {
-        key: 27,
-        imageInitials: 'VL',
+        key: '27',
         text: 'Valantena Lovric',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.busy
+        presence: 'busy'
     },
     {
-        key: 28,
-        imageInitials: 'VL',
+        key: '28',
         text: 'Velatine Lourvric',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.online
+        presence: 'available'
     },
     {
-        key: 29,
-        imageInitials: 'VL',
+        key: '29',
         text: 'Valentyna Lovrique',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.busy
+        presence: 'busy'
     },
     {
-        key: 30,
-        imageInitials: 'AL',
+        key: '30',
         text: 'Annie Lindquest',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.dnd
+        presence: 'do-not-disturb'
     },
     {
-        key: 31,
-        imageInitials: 'AL',
+        key: '31',
         text: 'Anne Lindquist',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.blocked
+        presence: 'blocked'
     },
     {
-        key: 32,
-        imageInitials: 'AL',
+        key: '32',
         text: 'Ann Lindqiest',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.online
+        presence: 'available'
     },
     {
-        key: 33,
-        imageInitials: 'AR',
+        key: '33',
         text: 'Aron Reid',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.away
+        presence: 'away'
     },
     {
-        key: 34,
-        imageInitials: 'AR',
+        key: '34',
         text: 'Aaron Reed',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.offline
+        presence: 'offline'
     },
     {
-        key: 35,
-        imageInitials: 'AL',
+        key: '35',
         text: 'Alix Lindberg',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.busy
+        presence: 'busy'
     },
     {
-        key: 36,
-        imageInitials: 'AL',
+        key: '36',
         text: 'Alan Lindberg',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.busy
+        presence: 'busy'
     },
     {
-        key: 37,
-        imageInitials: 'MS',
+        key: '37',
         text: 'Maor Sharit',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.offline
+        presence: 'offline'
     },
     {
-        key: 38,
-        imageInitials: 'MS',
+        key: '38',
         text: 'Maorr Sherit',
         secondaryText: 'UX Designer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.online
+        presence: 'available'
     },
     {
-        key: 39,
-        imageInitials: 'AL',
+        key: '39',
         text: 'Alex Lindbirg',
         secondaryText: 'Software Developer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.dnd
+        presence: 'do-not-disturb'
     },
     {
-        key: 40,
-        imageInitials: 'AL',
+        key: '40',
         text: 'Alex Lindbarg',
         secondaryText: 'Software Developer',
-        tertiaryText: 'In a meeting',
-        optionalText: 'Available at 4:00pm',
-        presence: PersonaPresence.online
+        presence: 'available'
     }
 ];

@@ -7,7 +7,7 @@ import {
     SingleValueInputElement,
     UpdateCallback
 } from '@try-at-software/input-elements';
-import { PrimaryButton } from '@fluentui/react';
+import { Button } from '@fluentui/react-components';
 import * as React from 'react';
 
 interface IDropdownInputSampleState {
@@ -25,13 +25,10 @@ export default class DropdownInputSample extends React.Component<unknown, IDropd
         for (let i = 0; i < 10; i++) options.push(i.toString());
 
         this._dropdownInput = new SingleValueInputElement<string, IBaseInputElementProps, IDropdownInputProps>(
-            {
-                isRequired: true,
-                renderRequiredIndicator: true,
-                label: 'Basic dropdown input (required, without error handling)'
-            },
+            { isRequired: true, renderRequiredIndicator: true },
             DropdownInput,
             {
+                label: 'Basic dropdown input (required, without error handling)',
                 placeholder: 'When you change the value, the button will become enabled and this message will disappear.'
             },
             this.updateForm
@@ -65,11 +62,13 @@ export default class DropdownInputSample extends React.Component<unknown, IDropd
         return (
             <div className="sample-group basic-dropdown-input">
                 {this._dropdownInput.render()}
-                <PrimaryButton
-                    text="Submit"
+                <Button
+                    appearance="primary"
                     disabled={!this.state.isValid || !this.state.hasChanges}
                     onClick={(): void => console.log(this._dropdownInput.value)}
-                />
+                >
+                    Submit
+                </Button>
             </div>
         );
     }

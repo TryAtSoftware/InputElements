@@ -1,4 +1,5 @@
-import { DatePicker, DayOfWeek } from '@fluentui/react';
+import { Field } from '@fluentui/react-components';
+import { DatePicker } from '@fluentui/react-datepicker-compat';
 import * as React from 'react';
 import { ClearButton, LabelRenderer, materializeErrorMessage } from '../../Components';
 import { combineClasses } from '../../Utilities';
@@ -8,6 +9,9 @@ import { IOperativeProps } from '../IOperativeProps';
 import { ISingleValueInputElementProps } from '../ISingleValueInputElementProps';
 import { ITimePickerProps } from './ITimePickerProps';
 import './TimePicker.less';
+
+const sunday = 0;
+const monday = 1;
 
 export class TimePicker extends React.Component<
     ISingleValueInputElementProps<Date> & IOperativeProps<ITimePickerProps> & IDynamicProps<IBaseInputElementDynamicProps>
@@ -21,23 +25,24 @@ export class TimePicker extends React.Component<
         return (
             <>
                 <LabelRenderer label={this.props.label} required={!!this.props.renderRequiredIndicator} />
-                <DatePicker
-                    data-automationid="time-input"
-                    placeholder={operativeProps.placeholder}
-                    onSelectDate={this.onChange}
-                    textField={{
-                        onRenderSuffix: (): JSX.Element => <ClearButton onClick={this.clearDate} className={clearButtonClassName} />,
-                        inputClassName: operativeProps.inputClassName,
-                        errorMessage: materializeErrorMessage(this.props.errorMessage),
-                        disabled: dynamicProps.isDisabled
-                    }}
-                    showGoToToday={!!operativeProps.showGoToToday}
-                    formatDate={operativeProps.formatDate}
-                    firstDayOfWeek={!!operativeProps.startWeekOnSunday ? DayOfWeek.Sunday : DayOfWeek.Monday}
-                    isMonthPickerVisible={!!operativeProps.showMonthPicker}
-                    highlightSelectedMonth={!!operativeProps.showMonthPicker}
-                    value={this.props.value}
-                />
+                <Field data-automationid="time-input" validationMessage={materializeErrorMessage(this.props.errorMessage)}>
+                    <div className="tas-time-picker">
+                        <DatePicker
+                            className="tas-time-picker-input"
+                            input={{ className: operativeProps.inputClassName }}
+                            placeholder={operativeProps.placeholder}
+                            onSelectDate={this.onChange}
+                            disabled={dynamicProps.isDisabled}
+                            showGoToToday={!!operativeProps.showGoToToday}
+                            formatDate={operativeProps.formatDate}
+                            firstDayOfWeek={!!operativeProps.startWeekOnSunday ? sunday : monday}
+                            isMonthPickerVisible={!!operativeProps.showMonthPicker}
+                            highlightSelectedMonth={!!operativeProps.showMonthPicker}
+                            value={this.props.value ?? null}
+                        />
+                        <ClearButton onClick={this.clearDate} className={clearButtonClassName} isDisabled={dynamicProps.isDisabled} />
+                    </div>
+                </Field>
             </>
         );
     }

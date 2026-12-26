@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { IInputElement, ITextInputProps, SingleValueInputElement, TextInput, UpdateCallback } from '@try-at-software/input-elements';
-import { Checkbox } from '@fluentui/react';
+import { Checkbox } from '@fluentui/react-components';
 
 interface INonRequiredValueSample {
     isValid: boolean;
@@ -14,9 +14,12 @@ export default class NonRequiredValueSample extends React.Component<unknown, INo
         super(props);
 
         this._inputElement = new SingleValueInputElement<string, ITextInputProps>(
-            { isRequired: false, label: 'Not a required input element' },
+            { isRequired: false },
             TextInput,
-            { placeholder: 'Examine the validness of the input element when there is no value entered.' },
+            {
+                label: 'Not a required input element',
+                placeholder: 'Examine the validness of the input element when there is no value entered.'
+            },
             this.updateForm
         );
 

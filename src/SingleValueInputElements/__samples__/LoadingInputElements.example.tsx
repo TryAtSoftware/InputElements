@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Checkbox, DefaultButton, Stack } from '@fluentui/react';
+import { Button, Checkbox } from '@fluentui/react-components';
 import { ILoadingInputElement, ITextInputProps, SingleValueInputElement, TextInput, UpdateCallback } from '@try-at-software/input-elements';
 
 interface ILoadingInputElementSampleState {
@@ -23,9 +23,10 @@ export default class LoadingInputElementsSample extends React.Component<unknown,
         super(props);
 
         this._inputElement = new SingleValueInputElement<string, ITextInputProps>(
-            { isRequired: true, label: 'Loading required input element' },
+            { isRequired: true },
             TextInput,
             {
+                label: 'Loading required input element',
                 placeholder: 'Enter some value and examine the behavior after pressing the buttons managing the loading state.'
             },
             this.updateForm
@@ -57,10 +58,14 @@ export default class LoadingInputElementsSample extends React.Component<unknown,
         return (
             <div className="sample-group loading-input-elements">
                 {this._inputElement.render()}
-                <Stack horizontal tokens={{ childrenGap: 5 }}>
-                    <DefaultButton text="Start loading" onClick={this.startLoading} disabled={!!this.loadingFinishedCallback} />
-                    <DefaultButton text="Finish loading" onClick={this.finishLoading} disabled={!this.loadingFinishedCallback} />
-                </Stack>
+                <div className="sample-row">
+                    <Button onClick={this.startLoading} disabled={!!this.loadingFinishedCallback}>
+                        Start loading
+                    </Button>
+                    <Button onClick={this.finishLoading} disabled={!this.loadingFinishedCallback}>
+                        Finish loading
+                    </Button>
+                </div>
                 <Checkbox label="Is valid" checked={this.state.isValid} disabled={true} />
                 <Checkbox label="Has changes" checked={this.state.hasChanges} disabled={true} />
                 <Checkbox label="Is loading" checked={this.state.isLoading} disabled={true} />

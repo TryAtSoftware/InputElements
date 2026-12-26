@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { MessageBarType, SpinButton } from '@fluentui/react';
+import { Field, SpinButton, SpinButtonOnChangeData } from '@fluentui/react-components';
 import { FormText } from '../../Components';
 import { ErrorRenderer, LabelRenderer } from '../../Components';
 import { IBaseInputElementDynamicProps } from '../IBaseInputElementDynamicProps';
@@ -14,6 +14,7 @@ interface INumberInputState {
 }
 
 const delimiter = '.';
+const precision = 10;
 
 export class NumberInput extends React.Component<
     ISingleValueInputElementProps<number> & IOperativeProps<INumberInputProps> & IDynamicProps<IBaseInputElementDynamicProps>,
@@ -28,32 +29,35 @@ export class NumberInput extends React.Component<
         if (!this.props) return null;
 
         const { dynamicProps, errorMessage, operativeProps } = this.props;
-        const { customWarning } = this.state;
+        const { customWarning, intermediateValue } = this.state;
 
         return (
             <>
                 <LabelRenderer label={this.props.label} required={!!this.props.renderRequiredIndicator} />
-                <SpinButton
-                    data-automationid="number-input"
-                    inputProps={{
-                        autoFocus: !!operativeProps.autoFocus,
-                        placeholder: operativeProps.placeholder,
-                        disabled: !!dynamicProps.isDisabled,
-                        onChange: this.handleChange
-                    }}
-                    value={this.state.intermediateValue ?? ''}
-                    onIncrement={this.handleIncrement}
-                    onDecrement={this.handleDecrement}
-                />
-                <ErrorRenderer error={errorMessage} messageBarType={MessageBarType.warning} />
-                <ErrorRenderer error={customWarning} messageBarType={MessageBarType.warning} />
+                <Field data-automationid="number-input">
+                    <SpinButton
+                        autoFocus={!!operativeProps.autoFocus}
+                        placeholder={operativeProps.placeholder}
+                        disabled={!!dynamicProps.isDisabled}
+                        root={{ onInputCapture: this.handleInput }}
+                        value={intermediateValue ? NumberInput.getNumericValue(intermediateValue) : null}
+                        displayValue={intermediateValue ?? ''}
+                        step={operativeProps.step ?? 1}
+                        precision={precision}
+                        onChange={this.handleStep}
+                    />
+                </Field>
+                <ErrorRenderer error={errorMessage} messageBarType="warning" />
+                <ErrorRenderer error={customWarning} messageBarType="warning" />
             </>
         );
     }
 
-    private handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>): void => {
-        const newValue = event.target.value;
-        const value = NumberInput.normalizeData(newValue);
+    private handleInput = (event: React.FormEvent<HTMLElement>): void => {
+        // `SpinButton` steps from an outdated value if it tracks the typed text on its own, so its handlers should not be reached.
+        event.stopPropagation();
+
+        const value = NumberInput.normalizeData((event.target as HTMLInputElement).value);
 
         const { isRequired } = this.props;
 
@@ -73,16 +77,8 @@ export class NumberInput extends React.Component<
         this.handleUserInput(numericValue, value);
     };
 
-    private handleIncrement = (value: string): void => {
-        let numericValue = NumberInput.getNumericValue(value);
-        numericValue += this.getStep();
-        this.handleUserInput(numericValue, numericValue.toString());
-    };
-
-    private handleDecrement = (value: string): void => {
-        let numericValue = NumberInput.getNumericValue(value);
-        numericValue -= this.getStep();
-        this.handleUserInput(numericValue, numericValue.toString());
+    private handleStep = (_event: unknown, data: SpinButtonOnChangeData): void => {
+        this.handleUserInput(data.value, data.value.toString());
     };
 
     private handleUserInput(value: number, intermediateValue: string): void {
@@ -115,11 +111,6 @@ export class NumberInput extends React.Component<
     private getMinValue(): number {
         const { operativeProps } = this.props;
         return operativeProps.min ?? Number.MIN_SAFE_INTEGER;
-    }
-
-    private getStep(): number {
-        const { operativeProps } = this.props;
-        return operativeProps.step ?? 1;
     }
 
     private static getNumericValue(value: string): number {

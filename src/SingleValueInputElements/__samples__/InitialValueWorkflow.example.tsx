@@ -7,7 +7,7 @@ import {
     TextInput,
     UpdateCallback
 } from '@try-at-software/input-elements';
-import { Checkbox } from '@fluentui/react';
+import { Checkbox } from '@fluentui/react-components';
 
 interface IInitialValueWorkflowSampleState {
     isValid: boolean;
@@ -21,9 +21,10 @@ export default class InitialValueWorkflowSample extends React.Component<unknown,
         super(props);
 
         this._inputElement = new SingleValueInputElement<string, ITextInputProps>(
-            { isRequired: true, label: 'Required input element with initial value being set' },
+            { isRequired: true },
             TextInput,
             {
+                label: 'Required input element with initial value being set',
                 placeholder: 'Examine how the `hasChanges` property will change if you insert the initial value once again.'
             },
             this.updateForm

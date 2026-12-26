@@ -2,6 +2,7 @@ import * as React from 'react';
 import { UpdateCallback } from '../IInputElement';
 import { ValidationRule } from '../IValueInputElement';
 import {
+    ICommonInputElementProps,
     IDynamicProps,
     IOperativeProps,
     ISingleValueInputElement,
@@ -29,7 +30,7 @@ class InputElementBuilder<TValue> {
         component: React.ComponentType<
             ISingleValueInputElementProps<TValue> & IDynamicProps<TDynamicProps> & IOperativeProps<TComponentProps>
         >,
-        props: TComponentProps
+        props: TComponentProps & ICommonInputElementProps
     ): ISingleValueInputElement<TValue, TComponentProps, TDynamicProps> {
         return new SingleValueInputElement<TValue, TComponentProps, TDynamicProps>(
             this._config,

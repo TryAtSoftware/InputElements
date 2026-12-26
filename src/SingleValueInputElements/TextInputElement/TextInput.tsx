@@ -1,4 +1,4 @@
-import { TextField } from '@fluentui/react';
+import { Field, Input, InputOnChangeData, InputProps } from '@fluentui/react-components';
 import * as React from 'react';
 import { LabelRenderer, materializeErrorMessage } from '../../Components';
 import { IBaseInputElementDynamicProps } from '../IBaseInputElementDynamicProps';
@@ -20,23 +20,23 @@ export class TextInput extends React.Component<
         return (
             <>
                 <LabelRenderer label={this.props.label} required={!!this.props.renderRequiredIndicator} />
-                <TextField
-                    data-automationid="text-input"
-                    value={this.props.value || ''}
-                    onChange={this.handleChange}
-                    errorMessage={materializeErrorMessage(this.props.errorMessage)}
-                    type={contentType}
-                    placeholder={placeholder}
-                    validateOnFocusOut={true}
-                    disabled={isDisabled}
-                    autoFocus={autoFocus}
-                />
+                <Field validationMessage={materializeErrorMessage(this.props.errorMessage)}>
+                    <Input
+                        data-automationid="text-input"
+                        value={this.props.value || ''}
+                        onChange={this.handleChange}
+                        type={contentType as InputProps['type']}
+                        placeholder={placeholder}
+                        disabled={isDisabled}
+                        autoFocus={autoFocus}
+                    />
+                </Field>
             </>
         );
     }
 
-    private handleChange = (_event: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>, newValue?: string): void => {
+    private handleChange = (_event: React.ChangeEvent<HTMLInputElement>, data: InputOnChangeData): void => {
         const { onChange } = this.props;
-        onChange?.(newValue);
+        onChange?.(data.value);
     };
 }

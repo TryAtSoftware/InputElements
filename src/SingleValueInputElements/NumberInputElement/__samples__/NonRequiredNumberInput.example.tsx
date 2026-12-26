@@ -8,7 +8,7 @@ import {
     UpdateCallback,
     ZeroIsValidComparator
 } from '@try-at-software/input-elements';
-import { Checkbox, PrimaryButton } from '@fluentui/react';
+import { Button, Checkbox } from '@fluentui/react-components';
 
 interface INonRequiredNumberInputSampleState {
     isValid: boolean;
@@ -22,15 +22,10 @@ export default class NonRequiredNumberInputSample extends React.Component<unknow
         super(props);
 
         this._numberInput = new SingleValueInputElement<number, INumberInputProps>(
-            {
-                isRequired: false,
-                renderRequiredIndicator: true,
-                label: 'Basic numeric input (not required, with error handling)',
-                renderErrors: true,
-                comparator: new ZeroIsValidComparator()
-            },
+            { isRequired: false, renderRequiredIndicator: true, renderErrors: true, comparator: new ZeroIsValidComparator() },
             NumberInput,
             {
+                label: 'Basic numeric input (not required, with error handling)',
                 placeholder: 'When you enter some number, the button will become enabled.',
                 min: 0,
                 max: 100,
@@ -59,11 +54,13 @@ export default class NonRequiredNumberInputSample extends React.Component<unknow
         return (
             <div className="sample-group basic-numeric-input">
                 {this._numberInput.render()}
-                <PrimaryButton
-                    text="Submit"
+                <Button
+                    appearance="primary"
                     disabled={!this.state.isValid || !this.state.hasChanges}
                     onClick={(): void => console.log(this._numberInput.value)}
-                />
+                >
+                    Submit
+                </Button>
                 <Checkbox label="Is valid" checked={this.state.isValid} disabled />
                 <Checkbox label="Has changes" checked={this.state.hasChanges} disabled />
             </div>

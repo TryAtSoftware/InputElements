@@ -1,4 +1,5 @@
-import { Checkbox, DefaultButton, PrimaryButton, Stack } from '@fluentui/react';
+import { Button, Checkbox } from '@fluentui/react-components';
+import { ChevronCircleDownRegular } from '@fluentui/react-icons';
 import * as React from 'react';
 import { UpdateCallback } from '../../IInputElement';
 import { DynamicListInputElement } from '../DynamicListInputElement';
@@ -29,7 +30,7 @@ export class MultifunctionalListInputElementSample extends React.Component<unkno
             [
                 {
                     name: 'Dropdown',
-                    icon: 'Dropdown',
+                    icon: <ChevronCircleDownRegular />,
                     createInput: createDropdown(this.updateForm)
                 }
             ],
@@ -65,16 +66,26 @@ export class MultifunctionalListInputElementSample extends React.Component<unkno
         return (
             <div className="sample-group dynamic-list-input-element">
                 {this._inputElement.render()}
-                <PrimaryButton text="Submit" disabled={!this.state.isValid || !this.state.hasChanges} onClick={this.printValues} />
-                <Stack horizontal tokens={{ childrenGap: 5 }}>
-                    <DefaultButton text="Show" onClick={this.show} disabled={this._inputElement.isVisible} />
-                    <DefaultButton text="Hide" onClick={this.hide} disabled={!this._inputElement.isVisible} />
-                </Stack>
+                <Button appearance="primary" disabled={!this.state.isValid || !this.state.hasChanges} onClick={this.printValues}>
+                    Submit
+                </Button>
+                <div className="sample-row">
+                    <Button onClick={this.show} disabled={this._inputElement.isVisible}>
+                        Show
+                    </Button>
+                    <Button onClick={this.hide} disabled={!this._inputElement.isVisible}>
+                        Hide
+                    </Button>
+                </div>
 
-                <Stack horizontal tokens={{ childrenGap: 5 }}>
-                    <DefaultButton text="Start loading" onClick={this.startLoading} disabled={!!this.loadingFinishedCallback} />
-                    <DefaultButton text="Finish loading" onClick={this.finishLoading} disabled={!this.loadingFinishedCallback} />
-                </Stack>
+                <div className="sample-row">
+                    <Button onClick={this.startLoading} disabled={!!this.loadingFinishedCallback}>
+                        Start loading
+                    </Button>
+                    <Button onClick={this.finishLoading} disabled={!this.loadingFinishedCallback}>
+                        Finish loading
+                    </Button>
+                </div>
                 <Checkbox label="Is valid" checked={this.state.isValid} disabled={true} />
                 <Checkbox label="Has changes" checked={this.state.hasChanges} disabled={true} />
                 <Checkbox label="Is visible" checked={this.state.isVisible} disabled={true} />

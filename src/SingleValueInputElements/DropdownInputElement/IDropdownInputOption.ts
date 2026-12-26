@@ -1,6 +1,8 @@
+import { FormText } from '../../Components';
+
 export interface IDropdownInputOption {
     key: string;
-    text: string;
+    text: FormText;
     type?: DropdownOptionType;
     disabled?: boolean;
 }

@@ -4,6 +4,7 @@ import { IHidingInputElement } from '../IHidingInputElement';
 import { ILoadingInputElement } from '../ILoadingInputElement';
 import { IValueInputElement } from '../IValueInputElement';
 import { InvalidValueChangeSubscription, ValueChangeSubscription } from '../Subscriptions';
+import { ICommonInputElementProps } from './IBaseInputElementProps';
 import { IDynamicProps } from './IDynamicProps';
 import { IOperativeProps } from './IOperativeProps';
 import { ISingleValueInputElementProps } from './ISingleValueInputElementProps';
@@ -25,10 +26,17 @@ export interface ISingleValueInputElement<TValue, TComponentProps = unknown, TDy
     >;
 
     /**
-     * A property containing all additional props that the rendered component needs.
-     * They should be initialized before the 'render' method is ever called (the best way of doing that is by passing them into the constructor).
+     * A property containing the default values of all additional props that the rendered component needs.
+     * They can be overridden every time the 'render' method is called.
      */
-    readonly componentProps: TComponentProps;
+    readonly componentProps: TComponentProps & ICommonInputElementProps;
+
+    /**
+     * This method should render the 'componentToRender' with all necessary props.
+     *
+     * @param operativeProps    Props that override the default 'componentProps' for the current render.
+     */
+    render(operativeProps?: Partial<TComponentProps & ICommonInputElementProps>): JSX.Element;
 
     getDynamicProps(): TDynamicProps;
 

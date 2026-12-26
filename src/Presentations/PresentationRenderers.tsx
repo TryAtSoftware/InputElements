@@ -1,4 +1,4 @@
-import { Spinner, SpinnerSize } from '@fluentui/react';
+import { Spinner } from '@fluentui/react-components';
 import * as React from 'react';
 
 interface IPresentationRendererProps {
@@ -18,7 +18,7 @@ export class PresentationRenderer extends React.Component<IPresentationRendererP
             const { loadingIndicator: LoadingIndicator } = this.props;
             if (LoadingIndicator) return <LoadingIndicator />;
 
-            return <Spinner size={SpinnerSize.medium} />;
+            return <Spinner size="tiny" />;
         }
 
         const { renderInternalContent } = this.props;

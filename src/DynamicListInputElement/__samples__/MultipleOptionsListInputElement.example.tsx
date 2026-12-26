@@ -1,5 +1,6 @@
 import { DynamicListInputElement, IDynamicListInputElement, UpdateCallback } from '@try-at-software/input-elements';
-import { PrimaryButton } from '@fluentui/react';
+import { Button } from '@fluentui/react-components';
+import { ChevronCircleDownRegular, TextboxRegular } from '@fluentui/react-icons';
 import * as React from 'react';
 import { createDropdown, createTextField } from './DynamicListInputElementSamplesHelper';
 
@@ -24,12 +25,12 @@ export default class MultipleOptionsListInputElementSample extends React.Compone
             [
                 {
                     name: 'Dropdown',
-                    icon: 'Dropdown',
+                    icon: <ChevronCircleDownRegular />,
                     createInput: createDropdown(this.updateForm)
                 },
                 {
                     name: 'Text field',
-                    icon: 'TextField',
+                    icon: <TextboxRegular />,
                     createInput: createTextField(this.updateForm)
                 }
             ],
@@ -55,7 +56,9 @@ export default class MultipleOptionsListInputElementSample extends React.Compone
         return (
             <div className="sample-group dynamic-list-input-element">
                 {this._inputElement.render()}
-                <PrimaryButton text="Submit" disabled={!this._inputElement.isValid} onClick={this.printValues} />
+                <Button appearance="primary" disabled={!this._inputElement.isValid} onClick={this.printValues}>
+                    Submit
+                </Button>
             </div>
         );
     }

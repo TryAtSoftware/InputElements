@@ -2,7 +2,7 @@ import * as React from 'react';
 import { IChangingInputElement } from '../../../IChangingInputElement';
 import { ITextInputProps } from '../ITextInputProps';
 import { IValueInputElement } from '../../../IValueInputElement';
-import { PrimaryButton } from '@fluentui/react';
+import { Button } from '@fluentui/react-components';
 import { SingleValueInputElement } from '../../SingleValueInputElement';
 import { TextInput } from '../TextInput';
 
@@ -21,9 +21,12 @@ export default class TextInputSample extends React.Component<unknown, ITextInput
         super(props);
 
         this._textInput = new SingleValueInputElement<string, ITextInputProps>(
-            { isRequired: true, label: 'Basic text input without validation (required, without error handling)' },
+            { isRequired: true },
             TextInput,
-            { placeholder: 'When you enter something, the button will become enabled.' },
+            {
+                label: 'Basic text input without validation (required, without error handling)',
+                placeholder: 'When you enter something, the button will become enabled.'
+            },
             (): void => {
                 if (this.state.isValid !== this._textInput.isValid) this.setState({ isValid: this._textInput.isValid });
             }
@@ -34,7 +37,9 @@ export default class TextInputSample extends React.Component<unknown, ITextInput
         return (
             <div className="sample-group basic-text-input">
                 {this._textInput.render()}
-                <PrimaryButton text="Submit" disabled={!this._textInput.isValid} onClick={(): void => console.log(this._textInput.value)} />
+                <Button appearance="primary" disabled={!this._textInput.isValid} onClick={(): void => console.log(this._textInput.value)}>
+                    Submit
+                </Button>
             </div>
         );
     }

@@ -1,5 +1,6 @@
 import { DynamicListInputElement, IDynamicListInputElement, UpdateCallback } from '@try-at-software/input-elements';
-import { PrimaryButton } from '@fluentui/react';
+import { Button } from '@fluentui/react-components';
+import { ChevronCircleDownRegular } from '@fluentui/react-icons';
 import * as React from 'react';
 import { createDropdown } from './DynamicListInputElementSamplesHelper';
 
@@ -24,7 +25,7 @@ export default class ListInputElementSample extends React.Component<unknown, ILi
             [
                 {
                     name: 'Dropdown',
-                    icon: 'Dropdown',
+                    icon: <ChevronCircleDownRegular />,
                     createInput: createDropdown(this.updateForm)
                 }
             ],
@@ -41,7 +42,9 @@ export default class ListInputElementSample extends React.Component<unknown, ILi
         return (
             <div className="sample-group dynamic-list-input-element">
                 {this._inputElement.render()}
-                <PrimaryButton text="Submit" disabled={!this.state.isValid || !this.state.hasChanges} onClick={this.printValues} />
+                <Button appearance="primary" disabled={!this.state.isValid || !this.state.hasChanges} onClick={this.printValues}>
+                    Submit
+                </Button>
             </div>
         );
     }

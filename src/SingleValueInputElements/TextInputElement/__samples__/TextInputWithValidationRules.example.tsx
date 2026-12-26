@@ -2,7 +2,7 @@ import * as React from 'react';
 import { IChangingInputElement } from '../../../IChangingInputElement';
 import { ITextInputProps } from '../ITextInputProps';
 import { IValueInputElement } from '../../../IValueInputElement';
-import { PrimaryButton } from '@fluentui/react';
+import { Button } from '@fluentui/react-components';
 import { SingleValueInputElement } from '../../SingleValueInputElement';
 import { restrictMaximumLength, restrictMinimumLength } from '../LengthValidationRules';
 import { TextInput } from '../TextInput';
@@ -22,14 +22,12 @@ export default class TextInputWithValidationRulesSample extends React.Component<
         super(props);
 
         this._textInput = new SingleValueInputElement<string, ITextInputProps>(
-            {
-                isRequired: true,
-                label: 'Basic text input with length validation (required, with error handling)',
-                renderRequiredIndicator: true,
-                renderErrors: true
-            },
+            { isRequired: true, renderRequiredIndicator: true, renderErrors: true },
             TextInput,
-            { placeholder: 'When you enter something, the button will become enabled.' },
+            {
+                label: 'Basic text input with length validation (required, with error handling)',
+                placeholder: 'When you enter something, the button will become enabled.'
+            },
             (): void => {
                 if (this.state.isValid !== this._textInput.isValid) this.setState({ isValid: this._textInput.isValid });
             },
@@ -42,7 +40,9 @@ export default class TextInputWithValidationRulesSample extends React.Component<
         return (
             <div className="sample-group basic-text-input">
                 {this._textInput.render()}
-                <PrimaryButton text="Submit" disabled={!this._textInput.isValid} onClick={(): void => console.log(this._textInput.value)} />
+                <Button appearance="primary" disabled={!this._textInput.isValid} onClick={(): void => console.log(this._textInput.value)}>
+                    Submit
+                </Button>
             </div>
         );
     }

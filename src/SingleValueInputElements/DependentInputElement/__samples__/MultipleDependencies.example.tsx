@@ -9,7 +9,7 @@ import {
     SingleValueInputElement,
     UpdateCallback
 } from '@try-at-software/input-elements';
-import { PrimaryButton } from '@fluentui/react';
+import { Button } from '@fluentui/react-components';
 import * as React from 'react';
 
 interface IMultipleDependenciesSampleState {
@@ -30,9 +30,12 @@ export default class MultipleDependenciesSample extends React.Component<unknown,
         for (let i = 0; i < 10; i++) options.push(i.toString());
 
         this._principalInput = new SingleValueInputElement<string, IBaseInputElementProps, IDropdownInputProps>(
-            { isRequired: true, label: 'Principal dropdown with multiple dependencies (required, without error handling)' },
+            { isRequired: true },
             DropdownInput,
-            { placeholder: 'When you change the value, the dependent dropdown will appear.' },
+            {
+                label: 'Principal dropdown with multiple dependencies (required, without error handling)',
+                placeholder: 'When you change the value, the dependent dropdown will appear.'
+            },
             this.updateForm
         );
         this._principalInput.changeDynamicProps({
@@ -41,9 +44,12 @@ export default class MultipleDependenciesSample extends React.Component<unknown,
 
         for (let i = 0; i < dependentElementsCount; i++) {
             const dependentInput = new SingleValueInputElement<string, IBaseInputElementProps, IDropdownInputProps>(
-                { isRequired: false, label: `Dependent dropdown #${i + 1} (not required, without error handling)` },
+                { isRequired: false },
                 DropdownInput,
-                { placeholder: 'None of all dependent input elements is required, so the button is already enabled.' },
+                {
+                    label: `Dependent dropdown #${i + 1} (not required, without error handling)`,
+                    placeholder: 'None of all dependent input elements is required, so the button is already enabled.'
+                },
                 this.updateForm
             );
 
@@ -84,7 +90,9 @@ export default class MultipleDependenciesSample extends React.Component<unknown,
                         <React.Fragment key={index}>{x.render()}</React.Fragment>
                     )
                 )}
-                <PrimaryButton text="Submit" disabled={!this.state.isValid || !this.state.hasChanges} onClick={this.printValues} />
+                <Button appearance="primary" disabled={!this.state.isValid || !this.state.hasChanges} onClick={this.printValues}>
+                    Submit
+                </Button>
             </div>
         );
     }
