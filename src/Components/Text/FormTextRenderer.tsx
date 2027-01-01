@@ -15,7 +15,9 @@ const FormTextRendererComponent = (props: IFormTextRendererProps): JSX.Element =
 
 export const FormTextRenderer = React.memo(FormTextRendererComponent);
 
-export function materializeErrorMessage(error: FormText): JSX.Element {
-    if (!error) return null;
-    return <FormTextRenderer text={error} />;
+export function materializeFormText(text: FormText): JSX.Element {
+    if (!text) return null;
+    return <FormTextRenderer text={text} />;
 }
+
+export const materializeErrorMessage = materializeFormText;

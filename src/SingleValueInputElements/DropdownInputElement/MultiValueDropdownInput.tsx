@@ -1,5 +1,6 @@
+import { Field } from '@fluentui/react-components';
 import * as React from 'react';
-import { ErrorRenderer, LabelRenderer } from '../../Components';
+import { materializeFormText } from '../../Components';
 import { DropdownHelper } from '../../Utilities';
 import { IBaseInputElementProps } from '../IBaseInputElementProps';
 import { IDynamicProps } from '../IDynamicProps';
@@ -22,8 +23,11 @@ export class MultiValueDropdownInput extends React.Component<
         const DropdownComponent = dynamicProps.dropdownComponent ?? FluentUiDropdown;
 
         return (
-            <>
-                <LabelRenderer label={this.props.label} required={!!this.props.renderRequiredIndicator} />
+            <Field
+                label={materializeFormText(this.props.label)}
+                required={!!this.props.renderRequiredIndicator}
+                validationMessage={materializeFormText(this.props.errorMessage)}
+            >
                 <DropdownComponent
                     data-automationid="multi-value-dropdown-input"
                     options={DropdownHelper.getNormalizedOptions(defaultOption, dynamicProps.options)}
@@ -35,8 +39,7 @@ export class MultiValueDropdownInput extends React.Component<
                     multiSelect
                     multiSelectDelimiter={dynamicProps.multiSelectDelimiter}
                 />
-                <ErrorRenderer error={this.props.errorMessage} messageBarType="error" />
-            </>
+            </Field>
         );
     }
 }

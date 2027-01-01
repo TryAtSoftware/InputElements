@@ -1,7 +1,6 @@
 import { Field, Textarea, TextareaOnChangeData } from '@fluentui/react-components';
 import * as React from 'react';
-import { materializeErrorMessage } from '../../Components';
-import { LabelRenderer } from '../../Components';
+import { materializeFormText } from '../../Components';
 import { IBaseInputElementDynamicProps } from '../IBaseInputElementDynamicProps';
 import { IDynamicProps } from '../IDynamicProps';
 import { IOperativeProps } from '../IOperativeProps';
@@ -29,22 +28,23 @@ export class LongTextInput extends React.Component<
         const { autoAdjustHeight, autoFocus, placeholder, resizable } = operativeProps;
 
         return (
-            <>
-                <LabelRenderer label={this.props.label} required={!!this.props.renderRequiredIndicator} />
-                <Field validationMessage={materializeErrorMessage(this.props.errorMessage)}>
-                    <Textarea
-                        ref={this._textarea}
-                        data-automationid="long-text-input"
-                        value={this.props.value || ''}
-                        onChange={this.handleChange}
-                        placeholder={placeholder}
-                        resize={resizable === false ? 'none' : 'both'}
-                        textarea={{ style: autoAdjustHeight ? { maxHeight: 'none' } : undefined }}
-                        disabled={isDisabled}
-                        autoFocus={autoFocus}
-                    />
-                </Field>
-            </>
+            <Field
+                label={materializeFormText(this.props.label)}
+                required={!!this.props.renderRequiredIndicator}
+                validationMessage={materializeFormText(this.props.errorMessage)}
+            >
+                <Textarea
+                    ref={this._textarea}
+                    data-automationid="long-text-input"
+                    value={this.props.value || ''}
+                    onChange={this.handleChange}
+                    placeholder={placeholder}
+                    resize={resizable === false ? 'none' : 'both'}
+                    textarea={{ style: autoAdjustHeight ? { maxHeight: 'none' } : undefined }}
+                    disabled={isDisabled}
+                    autoFocus={autoFocus}
+                />
+            </Field>
         );
     }
 

@@ -1,6 +1,6 @@
 import { Field, Input, InputOnChangeData, InputProps } from '@fluentui/react-components';
 import * as React from 'react';
-import { LabelRenderer, materializeErrorMessage } from '../../Components';
+import { materializeFormText } from '../../Components';
 import { IBaseInputElementDynamicProps } from '../IBaseInputElementDynamicProps';
 import { IDynamicProps } from '../IDynamicProps';
 import { IOperativeProps } from '../IOperativeProps';
@@ -18,20 +18,21 @@ export class TextInput extends React.Component<
         const { autoFocus, contentType, placeholder } = operativeProps;
 
         return (
-            <>
-                <LabelRenderer label={this.props.label} required={!!this.props.renderRequiredIndicator} />
-                <Field validationMessage={materializeErrorMessage(this.props.errorMessage)}>
-                    <Input
-                        data-automationid="text-input"
-                        value={this.props.value || ''}
-                        onChange={this.handleChange}
-                        type={contentType as InputProps['type']}
-                        placeholder={placeholder}
-                        disabled={isDisabled}
-                        autoFocus={autoFocus}
-                    />
-                </Field>
-            </>
+            <Field
+                label={materializeFormText(this.props.label)}
+                required={!!this.props.renderRequiredIndicator}
+                validationMessage={materializeFormText(this.props.errorMessage)}
+            >
+                <Input
+                    data-automationid="text-input"
+                    value={this.props.value || ''}
+                    onChange={this.handleChange}
+                    type={contentType as InputProps['type']}
+                    placeholder={placeholder}
+                    disabled={isDisabled}
+                    autoFocus={autoFocus}
+                />
+            </Field>
         );
     }
 

@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { Field, SpinButton, SpinButtonOnChangeData } from '@fluentui/react-components';
-import { FormText } from '../../Components';
-import { ErrorRenderer, LabelRenderer } from '../../Components';
+import { FormText, materializeFormText } from '../../Components';
 import { IBaseInputElementDynamicProps } from '../IBaseInputElementDynamicProps';
 import { IDynamicProps } from '../IDynamicProps';
 import { IOperativeProps } from '../IOperativeProps';
@@ -32,24 +31,24 @@ export class NumberInput extends React.Component<
         const { customWarning, intermediateValue } = this.state;
 
         return (
-            <>
-                <LabelRenderer label={this.props.label} required={!!this.props.renderRequiredIndicator} />
-                <Field data-automationid="number-input">
-                    <SpinButton
-                        autoFocus={!!operativeProps.autoFocus}
-                        placeholder={operativeProps.placeholder}
-                        disabled={!!dynamicProps.isDisabled}
-                        root={{ onInputCapture: this.handleInput, onChangeCapture: this.handleInput }}
-                        value={intermediateValue ? NumberInput.getNumericValue(intermediateValue) : null}
-                        displayValue={intermediateValue ?? ''}
-                        step={operativeProps.step ?? 1}
-                        precision={precision}
-                        onChange={this.handleStep}
-                    />
-                </Field>
-                <ErrorRenderer error={errorMessage} messageBarType="warning" />
-                <ErrorRenderer error={customWarning} messageBarType="warning" />
-            </>
+            <Field
+                data-automationid="number-input"
+                label={materializeFormText(this.props.label)}
+                required={!!this.props.renderRequiredIndicator}
+                validationMessage={materializeFormText(customWarning || errorMessage)}
+            >
+                <SpinButton
+                    autoFocus={!!operativeProps.autoFocus}
+                    placeholder={operativeProps.placeholder}
+                    disabled={!!dynamicProps.isDisabled}
+                    root={{ onInputCapture: this.handleInput, onChangeCapture: this.handleInput }}
+                    value={intermediateValue ? NumberInput.getNumericValue(intermediateValue) : null}
+                    displayValue={intermediateValue ?? ''}
+                    step={operativeProps.step ?? 1}
+                    precision={precision}
+                    onChange={this.handleStep}
+                />
+            </Field>
         );
     }
 

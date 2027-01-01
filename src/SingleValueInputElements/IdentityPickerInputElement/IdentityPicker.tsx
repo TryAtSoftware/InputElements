@@ -14,12 +14,14 @@ import {
     TagPickerOption,
     TagPickerOptionGroup
 } from '@fluentui/react-components';
-import { ErrorRenderer, LabelRenderer } from '../../Components';
+import { materializeFormText } from '../../Components';
+import { combineClasses } from '../../Utilities';
 import { IBaseInputElementDynamicProps } from '../IBaseInputElementDynamicProps';
 import { IDynamicProps } from '../IDynamicProps';
 import { IOperativeProps } from '../IOperativeProps';
 import { ISingleValueInputElementProps } from '../ISingleValueInputElementProps';
 import { IIdentity, IIdentityPickerProps } from './IIdentityPickerProps';
+import './IdentityPicker.less';
 
 interface IIdentityPickerState<TIdentity> {
     query: string;
@@ -52,40 +54,40 @@ export class IdentityPicker<TIdentity extends IIdentity = IIdentity> extends Rea
         const limitIsReached = selectedItems.length >= (operativeProps.itemLimit ?? Infinity);
 
         return (
-            <>
-                <LabelRenderer label={this.props.label} required={!!this.props.renderRequiredIndicator} />
-                <Field data-automationid="identity-picker">
-                    <TagPicker
-                        selectedOptions={selectedItems.map((i) => i.key)}
-                        onOptionSelect={this.handleOptionSelect}
-                        open={isOpen && !limitIsReached && (!!query || !!operativeProps.onEmptyResolveSuggestions)}
-                        onOpenChange={this.handleOpenChange}
-                        disabled={dynamicProps.isDisabled}
-                        noPopover={limitIsReached}
-                    >
-                        <TagPickerControl expandIcon={null}>
-                            <TagPickerGroup>{selectedItems.map(this.renderSelectedItem)}</TagPickerGroup>
-                            {!limitIsReached && (
-                                <TagPickerInput
-                                    value={query}
-                                    onChange={this.handleInputChange}
-                                    required={this.props.renderRequiredIndicator}
-                                    placeholder={selectedItems.length > 0 ? '' : operativeProps.placeholder}
-                                />
-                            )}
-                        </TagPickerControl>
+            <Field
+                data-automationid="identity-picker"
+                label={materializeFormText(this.props.label)}
+                required={!!this.props.renderRequiredIndicator}
+                validationMessage={materializeFormText(this.props.errorMessage)}
+            >
+                <TagPicker
+                    selectedOptions={selectedItems.map((i) => i.key)}
+                    onOptionSelect={this.handleOptionSelect}
+                    open={isOpen && !limitIsReached && (!!query || !!operativeProps.onEmptyResolveSuggestions)}
+                    onOpenChange={this.handleOpenChange}
+                    disabled={dynamicProps.isDisabled}
+                    noPopover={limitIsReached}
+                >
+                    <TagPickerControl expandIcon={null}>
+                        <TagPickerGroup>{selectedItems.map(this.renderSelectedItem)}</TagPickerGroup>
                         {!limitIsReached && (
-                            <TagPickerList
-                                className={operativeProps.pickerCalloutClassName}
-                                aria-label={operativeProps.suggestionProps?.suggestionsContainerAriaLabel}
-                            >
-                                {this.renderSuggestions(selectedItems)}
-                            </TagPickerList>
+                            <TagPickerInput
+                                value={query}
+                                onChange={this.handleInputChange}
+                                placeholder={selectedItems.length > 0 ? '' : operativeProps.placeholder}
+                            />
                         )}
-                    </TagPicker>
-                </Field>
-                <ErrorRenderer error={this.props.errorMessage} messageBarType="warning" />
-            </>
+                    </TagPickerControl>
+                    {!limitIsReached && (
+                        <TagPickerList
+                            className={combineClasses('tas-identity-picker-suggestions', operativeProps.pickerCalloutClassName)}
+                            aria-label={operativeProps.suggestionProps?.suggestionsContainerAriaLabel}
+                        >
+                            {this.renderSuggestions(selectedItems)}
+                        </TagPickerList>
+                    )}
+                </TagPicker>
+            </Field>
         );
     }
 

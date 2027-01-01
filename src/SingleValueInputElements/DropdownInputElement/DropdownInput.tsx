@@ -1,6 +1,7 @@
+import { Field } from '@fluentui/react-components';
 import * as React from 'react';
 import { useEffect, useMemo } from 'react';
-import { ErrorRenderer, LabelRenderer } from '../../Components';
+import { materializeFormText } from '../../Components';
 import { DropdownHelper } from '../../Utilities';
 import { IBaseInputElementProps } from '../IBaseInputElementProps';
 import { IDynamicProps } from '../IDynamicProps';
@@ -37,8 +38,11 @@ const DropdownInputComponent = (props: ISingleValueDropdownInputProps): JSX.Elem
     const selectedKey = props.value || dynamicProps.defaultOption?.key;
 
     return (
-        <>
-            <LabelRenderer label={props.label} required={!!props.renderRequiredIndicator} />
+        <Field
+            label={materializeFormText(props.label)}
+            required={!!props.renderRequiredIndicator}
+            validationMessage={materializeFormText(props.errorMessage)}
+        >
             <DropdownComponent
                 data-automationid="dropdown-input"
                 options={normalizedOptions}
@@ -48,8 +52,7 @@ const DropdownInputComponent = (props: ISingleValueDropdownInputProps): JSX.Elem
                 placeholder={operativeProps.placeholder}
                 disabled={dynamicProps.isDisabled}
             />
-            <ErrorRenderer error={props.errorMessage} messageBarType="error" />
-        </>
+        </Field>
     );
 };
 

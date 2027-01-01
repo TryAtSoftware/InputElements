@@ -1,4 +1,4 @@
-import { Dropdown, Field, Option, OptionGroup } from '@fluentui/react-components';
+import { Dropdown, Option, OptionGroup } from '@fluentui/react-components';
 import * as React from 'react';
 import { FormText, FormTextRenderer } from '../../Components';
 import { DropdownOptionType, IDropdownInputOption } from './IDropdownInputOption';
@@ -39,35 +39,33 @@ export const FluentUiDropdown = (props: IDropdownComponentProps): JSX.Element =>
     const hasSingleGroup = groups.length === 1 && !groups[0].label;
 
     return (
-        <Field>
-            <Dropdown
-                data-automationid={props['data-automationid']}
-                button={{
-                    children:
-                        selectedOptions.length > 0
-                            ? selectedOptions.map((o, index) => (
-                                  <React.Fragment key={o.key}>
-                                      {index > 0 && multiSelectDelimiter}
-                                      <FormTextRenderer text={o.text} />
-                                  </React.Fragment>
-                              ))
-                            : placeholder
-                }}
-                value={selectedOptions.map(getPlainText).join(multiSelectDelimiter)}
-                selectedOptions={selectedKeys}
-                onOptionSelect={(_event, data): void => onChange(data.selectedOptions)}
-                placeholder={placeholder}
-                disabled={disabled}
-                multiselect={multiSelect}
-            >
-                {hasSingleGroup
-                    ? renderOptions(groups[0].options)
-                    : groups.map((g) => (
-                          <OptionGroup key={g.key} label={g.label && <FormTextRenderer text={g.label} />}>
-                              {renderOptions(g.options)}
-                          </OptionGroup>
-                      ))}
-            </Dropdown>
-        </Field>
+        <Dropdown
+            data-automationid={props['data-automationid']}
+            button={{
+                children:
+                    selectedOptions.length > 0
+                        ? selectedOptions.map((o, index) => (
+                              <React.Fragment key={o.key}>
+                                  {index > 0 && multiSelectDelimiter}
+                                  <FormTextRenderer text={o.text} />
+                              </React.Fragment>
+                          ))
+                        : placeholder
+            }}
+            value={selectedOptions.map(getPlainText).join(multiSelectDelimiter)}
+            selectedOptions={selectedKeys}
+            onOptionSelect={(_event, data): void => onChange(data.selectedOptions)}
+            placeholder={placeholder}
+            disabled={disabled}
+            multiselect={multiSelect}
+        >
+            {hasSingleGroup
+                ? renderOptions(groups[0].options)
+                : groups.map((g) => (
+                      <OptionGroup key={g.key} label={g.label && <FormTextRenderer text={g.label} />}>
+                          {renderOptions(g.options)}
+                      </OptionGroup>
+                  ))}
+        </Dropdown>
     );
 };
